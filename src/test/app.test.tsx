@@ -1,0 +1,104 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router-dom'
+import { AppRoutes } from '../App'
+import { AppProvider } from '../context/AppContext'
+import { getRoomsForDate } from '../data/rooms'
+
+function renderAt(path: string) {
+  return render(
+    <AppProvider>
+      <MemoryRouter initialEntries={[path]}>
+        <AppRoutes />
+      </MemoryRouter>
+    </AppProvider>,
+  )
+}
+
+describe('app routes', () => {
+  it('renders the landing page with brand, quiz CTA, and pricing tiers', () => {
+    renderAt('/')
+    expect(screen.getByRole('heading', { name: /comfortably conversational/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /take the proficiency quiz/i })).toBeInTheDocument()
+    expect(screen.getByText(/why connect-ed, not an ai app/i)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Founding Member' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Small-Group Coach' })).toBeInTheDocument()
+    expect(screen.getByText(/\$12–\$19\/month or \$99–\$149\/year/)).toBeInTheDocument()
+  })
+
+  it('opens onboarding, rooms, library, progress, and profile routes', () => {
+    const { unmount } = renderAt('/onboarding')
+    expect(screen.getByRole('heading', { name: /find your conversation level/i })).toBeInTheDocument()
+    unmount()
+
+    renderAt('/rooms')
+    expect(screen.getByRole('heading', { name: /drop-in rooms and smart matching/i })).toBeInTheDocument()
+    expect(screen.getByText(/0 \/ 2 rooms used this week/i)).toBeInTheDocument()
+  })
+
+  it('lets a learner answer the first quiz question', async () => {
+    const user = userEvent.setup()
+    renderAt('/onboarding')
+    await user.click(screen.getByRole('button', { name: /i can start if i have a simple question ready/i }))
+    expect(screen.getByRole('button', { name: /next/i })).toBeEnabled()
+  })
+
+  it('gates matching on the free plan and unlocks it after switching plans', async () => {
+    const user = userEvent.setup()
+    renderAt('/rooms')
+    await user.click(screen.getByRole('button', { name: /1-on-1 smart matching/i }))
+    expect(screen.getByText(/1-on-1 matching is part of founding member and paid/i)).toBeInTheDocument()
+
+    await user.selectOptions(screen.getAllByLabelText(/demo plan switcher/i)[0], 'founding')
+    expect(screen.getByText(/hana suzuki/i)).toBeInTheDocument()
+  })
+
+  it('opens a free library preview and keeps paid lessons locked', async () => {
+    const user = userEvent.setup()
+    renderAt('/library')
+    expect(screen.getByRole('heading', { name: /idioms, slang, and colloquialisms/i })).toBeInTheDocument()
+    const openButtons = screen.getAllByRole('button', { name: /open lesson/i })
+    await user.click(openButtons[0])
+    expect(screen.getByText(/video lesson preview/i)).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /close/i }))
+    expect(screen.getAllByRole('button', { name: /locked on free/i }).length).toBeGreaterThan(0)
+  })
+
+  it('shows the in-call guide for a scheduled room', () => {
+    const room = getRoomsForDate()[0]
+    renderAt(`/guide/${room.id}`)
+    expect(screen.getByRole('heading', { name: room.title })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /^start$/i })).toBeInTheDocument()
+    expect(screen.getAllByText(/warm-up icebreakers/i).length).toBeGreaterThan(0)
+  })
+
+  it('shows a notice when the free weekly room limit is reached', async () => {
+    const user = userEvent.setup()
+    renderAt('/rooms')
+    const rsvpButtons = screen.getAllByRole('button', { name: /^rsvp$/i })
+    await user.click(rsvpButtons[0])
+    await user.click(screen.getAllByRole('button', { name: /^rsvp$/i })[0])
+    await user.click(screen.getAllByRole('button', { name: /^rsvp$/i })[0])
+    expect(screen.getAllByText(/free plan includes 2 drop-in rooms per week/i).length).toBeGreaterThan(0)
+  })
+
+  it('shows an empty state when library search has no matches', async () => {
+    const user = userEvent.setup()
+    renderAt('/library')
+    await user.type(screen.getByLabelText(/search library/i), 'zzzz')
+    expect(screen.getByText(/no lessons match this search/i)).toBeInTheDocument()
+  })
+
+  it('shows the progress tracker and gates the paid check-in', () => {
+    renderAt('/progress')
+    expect(screen.getByRole('heading', { name: /see your speaking practice add up/i })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /score trend chart/i })).toBeInTheDocument()
+    expect(screen.getByText(/periodic progress quizzes are a paid feature/i)).toBeInTheDocument()
+  })
+
+  it('renders the profile editor and demo plan switcher', () => {
+    renderAt('/profile')
+    expect(screen.getByRole('heading', { name: /your practice identity/i })).toBeInTheDocument()
+    expect(screen.getAllByLabelText(/demo plan switcher/i).length).toBeGreaterThan(0)
+  })
+})
