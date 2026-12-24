@@ -19,6 +19,8 @@ describe('app routes', () => {
   it('renders the landing page with brand, quiz CTA, and pricing tiers', () => {
     renderAt('/')
     expect(screen.getByRole('heading', { name: /comfortably conversational/i })).toBeInTheDocument()
+    expect(screen.getAllByRole('img', { name: 'connect-ED' }).length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('link', { name: /connect-ED home/i }).length).toBeGreaterThan(0)
     expect(screen.getByRole('link', { name: /take the proficiency quiz/i })).toBeInTheDocument()
     expect(screen.getByText(/why connect-ed, not an ai app/i)).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Founding Member' })).toBeInTheDocument()

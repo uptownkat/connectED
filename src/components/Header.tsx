@@ -18,7 +18,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-lavender-deep/70 bg-cream/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Wordmark />
+        <Wordmark size="md" />
         <nav className="hidden items-center gap-5 md:flex">
           {LINKS.map((link) => (
             <NavLink
