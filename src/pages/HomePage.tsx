@@ -1,7 +1,6 @@
 import { ArrowRight, HeartHandshake, MessageCircle, Sparkles, Users } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PricingSection } from '../components/PricingSection'
-import { Wordmark } from '../components/Wordmark'
 import { LIBRARY_LESSONS } from '../data/library'
 import { getRoomsForDate } from '../data/rooms'
 import { formatRoomTime } from '../lib/format'
@@ -18,10 +17,7 @@ export function HomePage() {
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.22em] text-magenta">www.connect-ED.app</p>
-            <div className="mt-4 flex items-center">
-              <Wordmark size="lg" />
-            </div>
-            <h1 className="mt-4 font-display text-4xl leading-tight tracking-tight text-purple sm:text-5xl">
+            <h1 className="mt-3 font-display text-4xl leading-tight tracking-tight text-purple sm:text-5xl">
               comfortably conversational
             </h1>
             <p className="mt-4 max-w-xl text-lg text-ink/80">

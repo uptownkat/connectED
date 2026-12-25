@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import logo from '../assets/connect-ed-logo.png'
+import logoWhite from '../assets/connect-ed-logo-white.png'
 
 const SIZE_CLASS = {
   sm: 'h-7',
@@ -7,7 +8,13 @@ const SIZE_CLASS = {
   lg: 'h-12 sm:h-14',
 } as const
 
-export function Wordmark({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
+export function Wordmark({
+  size = 'md',
+  variant = 'default',
+}: {
+  size?: 'sm' | 'md' | 'lg'
+  variant?: 'default' | 'inverse'
+}) {
   return (
     <Link
       to="/"
@@ -15,7 +22,7 @@ export function Wordmark({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
       aria-label="connect-ED home"
     >
       <img
-        src={logo}
+        src={variant === 'inverse' ? logoWhite : logo}
         alt="connect-ED"
         className={`${SIZE_CLASS[size]} w-auto max-w-full object-contain object-left`}
         decoding="async"
