@@ -8,7 +8,7 @@ import { LIBRARY_LESSONS } from '../data/library'
 import { getRoomsForDate } from '../data/rooms'
 import { formatRoomTime } from '../lib/format'
 import { useApp } from '../context/app-context'
-import heroPhoto from '../assets/hero-learner.jpg'
+import heroCutout from '../assets/hero-learner-cutout.png'
 
 export function HomePage() {
   const { profile, signedIn } = useApp()
@@ -51,8 +51,12 @@ export function HomePage() {
         </section>
       ) : (
         <section className="relative overflow-hidden bg-gradient-to-br from-lavender via-cream to-warm">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-            <div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-10 bottom-0 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(132,3,110,0.16)_0%,rgba(113,62,155,0.12)_38%,transparent_72%)] blur-2xl sm:h-[34rem] sm:w-[34rem]"
+          />
+          <div className="relative mx-auto grid max-w-6xl gap-8 px-4 pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-10">
+            <div className="pb-10 lg:pb-16">
               <p className="text-sm font-semibold uppercase tracking-[0.22em] text-magenta">www.connect-ED.app</p>
               <h1 className="mt-3 font-display text-4xl leading-tight tracking-tight text-purple sm:text-5xl">
                 comfortably conversational
@@ -80,11 +84,15 @@ export function HomePage() {
                 </button>
               </div>
             </div>
-            <div className="overflow-hidden rounded-3xl border border-lavender-deep/80 bg-warm shadow-xl">
+            <div className="relative flex items-end justify-center self-end lg:justify-end">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-8 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(243,234,248,0.95)_0%,rgba(230,212,240,0.45)_46%,transparent_72%)] blur-xl lg:h-72 lg:w-72"
+              />
               <img
-                src={heroPhoto}
+                src={heroCutout}
                 alt="A learner smiling while practicing English on a tablet"
-                className="aspect-[4/3] h-full w-full object-cover object-[35%_center]"
+                className="relative z-10 h-auto w-full max-w-[22rem] object-contain object-bottom sm:max-w-[26rem] lg:max-w-[28rem]"
               />
             </div>
           </div>
