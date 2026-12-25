@@ -19,7 +19,7 @@ export function HomePage() {
   return (
     <div>
       {signedIn ? (
-        <section className="bg-gradient-to-br from-lavender via-cream to-warm">
+        <section className="bg-[linear-gradient(135deg,#EEF3F8_0%,#E6EEF6_38%,#F5F8FC_72%,#FFFFFF_100%)]">
           <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.22em] text-magenta">Welcome back</p>
@@ -50,10 +50,10 @@ export function HomePage() {
           </div>
         </section>
       ) : (
-        <section className="relative overflow-hidden bg-gradient-to-br from-lavender via-cream to-warm">
+        <section className="relative overflow-hidden bg-[linear-gradient(135deg,#EEF3F8_0%,#E6EEF6_38%,#F5F8FC_72%,#FFFFFF_100%)]">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-10 bottom-0 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(132,3,110,0.16)_0%,rgba(113,62,155,0.12)_38%,transparent_72%)] blur-2xl sm:h-[34rem] sm:w-[34rem]"
+            className="pointer-events-none absolute -right-10 bottom-0 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(65,127,207,0.16)_0%,rgba(230,238,246,0.55)_42%,transparent_72%)] blur-2xl sm:h-[34rem] sm:w-[34rem]"
           />
           <div className="relative mx-auto grid max-w-6xl gap-8 px-4 pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-10">
             <div className="pb-10 lg:pb-16">
@@ -87,7 +87,7 @@ export function HomePage() {
             <div className="relative flex items-end justify-center self-end lg:justify-end">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-8 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(243,234,248,0.95)_0%,rgba(230,212,240,0.45)_46%,transparent_72%)] blur-xl lg:h-72 lg:w-72"
+                className="pointer-events-none absolute bottom-8 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(245,248,252,0.98)_0%,rgba(230,238,246,0.7)_46%,transparent_72%)] blur-xl lg:h-72 lg:w-72"
               />
               <img
                 src={heroCutout}
