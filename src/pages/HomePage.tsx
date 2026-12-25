@@ -1,65 +1,95 @@
 import { ArrowRight, HeartHandshake, MessageCircle, Sparkles, Users } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PricingSection } from '../components/PricingSection'
+import { SignInDialog } from '../components/SignInDialog'
+import { TodaysRoomsPanel } from '../components/TodaysRoomsPanel'
 import { LIBRARY_LESSONS } from '../data/library'
 import { getRoomsForDate } from '../data/rooms'
 import { formatRoomTime } from '../lib/format'
 import { useApp } from '../context/app-context'
+import heroPhoto from '../assets/hero-learner.jpg'
 
 export function HomePage() {
-  const { profile } = useApp()
+  const { profile, signedIn } = useApp()
+  const [signInOpen, setSignInOpen] = useState(false)
   const rooms = getRoomsForDate()
   const teasers = LIBRARY_LESSONS.slice(0, 3)
 
   return (
     <div>
-      <section className="relative overflow-hidden bg-gradient-to-br from-lavender via-cream to-warm">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-magenta">www.connect-ED.app</p>
-            <h1 className="mt-3 font-display text-4xl leading-tight tracking-tight text-purple sm:text-5xl">
-              comfortably conversational
-            </h1>
-            <p className="mt-4 max-w-xl text-lg text-ink/80">
-              Improving English fluency and building global connections through real conversations and
-              cultural exchange.
-            </p>
-            <p className="mt-3 text-sm font-medium text-violet">
-              Practice Makes Progress · Improve English Proficiency Through Global Connections
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                to="/onboarding"
-                className="inline-flex items-center gap-2 rounded-full bg-magenta px-5 py-3 text-sm font-semibold text-white hover:bg-purple"
-              >
-                Take the proficiency quiz <ArrowRight size={16} />
-              </Link>
-              <Link
-                to="/rooms"
-                className="inline-flex items-center gap-2 rounded-full border border-purple px-5 py-3 text-sm font-semibold text-purple hover:bg-white"
-              >
-                Browse today’s drop-in rooms
-              </Link>
+      {signedIn ? (
+        <section className="bg-gradient-to-br from-lavender via-cream to-warm">
+          <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.22em] text-magenta">Welcome back</p>
+              <h1 className="mt-3 font-display text-4xl leading-tight tracking-tight text-purple sm:text-5xl">
+                {profile?.displayName ? `${profile.displayName}, today’s rooms are ready` : 'Today’s rooms are ready'}
+              </h1>
+              <p className="mt-4 max-w-xl text-lg text-ink/80">
+                Join a scheduled conversation, then keep practicing with the library and progress tracker.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  to="/rooms"
+                  className="inline-flex items-center gap-2 rounded-full bg-magenta px-5 py-3 text-sm font-semibold text-white hover:bg-purple"
+                >
+                  Open rooms dashboard <ArrowRight size={16} />
+                </Link>
+                {!profile?.onboardingComplete ? (
+                  <Link
+                    to="/onboarding"
+                    className="inline-flex items-center gap-2 rounded-full border border-purple px-5 py-3 text-sm font-semibold text-purple hover:bg-white"
+                  >
+                    Take the proficiency quiz
+                  </Link>
+                ) : null}
+              </div>
+            </div>
+            <TodaysRoomsPanel />
+          </div>
+        </section>
+      ) : (
+        <section className="relative overflow-hidden bg-gradient-to-br from-lavender via-cream to-warm">
+          <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.22em] text-magenta">www.connect-ED.app</p>
+              <h1 className="mt-3 font-display text-4xl leading-tight tracking-tight text-purple sm:text-5xl">
+                comfortably conversational
+              </h1>
+              <p className="mt-4 max-w-xl text-lg text-ink/80">
+                Improving English fluency and building global connections through real conversations and
+                cultural exchange.
+              </p>
+              <p className="mt-3 text-sm font-medium text-violet">
+                Practice Makes Progress · Improve English Proficiency Through Global Connections
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  to="/onboarding"
+                  className="inline-flex items-center gap-2 rounded-full bg-magenta px-5 py-3 text-sm font-semibold text-white hover:bg-purple"
+                >
+                  Take the proficiency quiz <ArrowRight size={16} />
+                </Link>
+                <button
+                  type="button"
+                  className="inline-flex items-center gap-2 rounded-full border border-purple px-5 py-3 text-sm font-semibold text-purple hover:bg-white"
+                  onClick={() => setSignInOpen(true)}
+                >
+                  Sign in
+                </button>
+              </div>
+            </div>
+            <div className="overflow-hidden rounded-3xl border border-lavender-deep/80 bg-warm shadow-xl">
+              <img
+                src={heroPhoto}
+                alt="A learner smiling while practicing English on a tablet"
+                className="aspect-[4/3] h-full w-full object-cover object-[35%_center]"
+              />
             </div>
           </div>
-          <div className="rounded-[2rem] border border-lavender-deep bg-warm p-6 shadow-xl">
-            <p className="text-sm font-semibold text-magenta">Today’s rooms</p>
-            <div className="mt-4 space-y-3">
-              {rooms.map((room) => (
-                <div key={room.id} className="rounded-2xl bg-lavender px-4 py-3">
-                  <p className="font-semibold text-purple">{room.title}</p>
-                  <p className="text-sm text-ink/70">
-                    {formatRoomTime(room.startsAt, profile?.timeZone)} · {room.level} · {room.participantCount} joined
-                  </p>
-                </div>
-              ))}
-            </div>
-            <Link to="/rooms" className="mt-4 inline-block text-sm font-semibold text-magenta">
-              See RSVP and join links →
-            </Link>
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="mx-auto max-w-6xl px-4 py-16">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-magenta">Why connect-ED, not an AI app?</p>
@@ -143,6 +173,7 @@ export function HomePage() {
       </section>
 
       <PricingSection />
+      <SignInDialog open={signInOpen} onClose={() => setSignInOpen(false)} />
     </div>
   )
 }

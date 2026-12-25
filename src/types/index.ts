@@ -168,6 +168,7 @@ export interface ProgressStats {
 }
 
 export interface PersistedState {
+  signedIn: boolean
   profile: LearnerProfile | null
   plan: PlanId
   billingInterval: BillingInterval

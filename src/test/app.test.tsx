@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { AppRoutes } from '../App'
@@ -22,10 +22,23 @@ describe('app routes', () => {
     expect(screen.getAllByRole('img', { name: 'connect-ED' }).length).toBeGreaterThan(0)
     expect(screen.getAllByRole('link', { name: /connect-ED home/i }).length).toBeGreaterThan(0)
     expect(screen.getByRole('link', { name: /take the proficiency quiz/i })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /learner smiling while practicing english/i })).toBeInTheDocument()
+    expect(screen.queryByText(/today’s rooms/i)).not.toBeInTheDocument()
     expect(screen.getByText(/why connect-ed, not an ai app/i)).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Founding Member' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Small-Group Coach' })).toBeInTheDocument()
     expect(screen.getByText(/\$12–\$19\/month or \$99–\$149\/year/)).toBeInTheDocument()
+  })
+
+  it('shows today’s rooms on home after demo sign-in', async () => {
+    const user = userEvent.setup()
+    renderAt('/')
+    await user.click(screen.getAllByRole('button', { name: /^sign in$/i })[0])
+    const dialog = screen.getByRole('dialog')
+    await user.type(within(dialog).getByLabelText(/display name/i), 'Amina')
+    await user.click(within(dialog).getByRole('button', { name: /^sign in$/i }))
+    expect(screen.getByRole('heading', { name: /amina, today’s rooms are ready/i })).toBeInTheDocument()
+    expect(screen.getByText('Today’s rooms')).toBeInTheDocument()
   })
 
   it('opens onboarding, rooms, library, progress, and profile routes', () => {
@@ -51,6 +64,10 @@ describe('app routes', () => {
     await user.click(screen.getByRole('button', { name: /1-on-1 smart matching/i }))
     expect(screen.getByText(/1-on-1 matching is part of founding member and paid/i)).toBeInTheDocument()
 
+    await user.click(screen.getAllByRole('button', { name: /^sign in$/i })[0])
+    await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: /^sign in$/i }))
+    await user.click(screen.getByRole('link', { name: /^rooms$/i }))
+    await user.click(screen.getByRole('button', { name: /1-on-1 smart matching/i }))
     await user.selectOptions(screen.getAllByLabelText(/demo plan switcher/i)[0], 'founding')
     expect(screen.getByText(/hana suzuki/i)).toBeInTheDocument()
   })

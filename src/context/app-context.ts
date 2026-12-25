@@ -12,6 +12,8 @@ export interface AppContextValue extends PersistedState {
   setPlan: (plan: PlanId) => void
   setBillingInterval: (interval: BillingInterval) => void
   saveProfile: (profile: LearnerProfile) => void
+  signIn: (displayName?: string) => void
+  signOut: () => void
   toggleRsvp: (roomId: string) => { ok: boolean; reason?: string }
   isRsvped: (roomId: string) => boolean
   weeklyCount: number

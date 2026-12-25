@@ -4,6 +4,7 @@ import { SAMPLE_PROGRESS_ATTEMPTS } from '../data/progress'
 export const STORAGE_KEY = 'connected.v1'
 
 export const DEFAULT_STATE: PersistedState = {
+  signedIn: false,
   profile: null,
   plan: 'free',
   billingInterval: 'monthly',
@@ -28,9 +29,12 @@ export function loadState(): PersistedState {
     const raw = window.localStorage.getItem(STORAGE_KEY)
     if (!raw) return { ...DEFAULT_STATE }
     const parsed = JSON.parse(raw) as Partial<PersistedState>
+    const profile = parsed.profile ?? null
     return {
       ...DEFAULT_STATE,
       ...parsed,
+      profile,
+      signedIn: parsed.signedIn ?? Boolean(profile?.onboardingComplete),
       weeklyRsvps: parsed.weeklyRsvps ?? {},
       meetingLinks: parsed.meetingLinks ?? {},
       matchRequests: parsed.matchRequests ?? [],
