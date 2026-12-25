@@ -21,7 +21,7 @@ export function HomePage() {
             <div className="mt-4 flex items-center">
               <Wordmark size="lg" />
             </div>
-            <h1 className="mt-4 font-display text-4xl leading-tight text-purple sm:text-5xl">
+            <h1 className="mt-4 font-display text-4xl leading-tight tracking-tight text-purple sm:text-5xl">
               comfortably conversational
             </h1>
             <p className="mt-4 max-w-xl text-lg text-ink/80">

@@ -53,9 +53,13 @@ export function PricingSection() {
                   <span className="whitespace-nowrap rounded-full bg-magenta px-2 py-1 text-xs font-semibold text-white">Early adopters</span>
                 ) : null}
               </div>
-              <p className="mt-4 font-display text-4xl text-ink">
-                {price}
-                {cadence ? <span className="ml-2 text-base font-sans text-ink/60">{cadence}</span> : null}
+              <p className="mt-4 flex flex-wrap items-baseline gap-x-2 text-ink">
+                <span
+                  className={`font-display tracking-tight ${price.length > 4 ? 'text-3xl' : 'text-4xl'}`}
+                >
+                  {price}
+                </span>
+                {cadence ? <span className="text-base text-ink/60">{cadence.trim()}</span> : null}
               </p>
               <ul className="mt-5 flex-1 space-y-2 text-sm text-ink/80">
                 {tier.features.map((feature) => (
