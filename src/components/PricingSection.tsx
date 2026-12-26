@@ -25,10 +25,13 @@ export function PricingSection() {
             </button>
             <button
               type="button"
-              className={`rounded-full px-4 py-2 text-sm font-semibold ${billingInterval === 'annual' ? 'bg-purple text-white' : 'text-purple'}`}
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold ${billingInterval === 'annual' ? 'bg-purple text-white' : 'text-purple'}`}
               onClick={() => setBillingInterval('annual')}
             >
               Annual
+              <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${billingInterval === 'annual' ? 'bg-white/20 text-white' : 'bg-magenta/10 text-magenta'}`}>
+                Save 25%
+              </span>
             </button>
           </div>
         </div>
@@ -38,6 +41,7 @@ export function PricingSection() {
             const annual = billingInterval === 'annual' && tier.annualPriceLabel
             const price = annual ? tier.annualPriceLabel : tier.priceLabel
             const cadence = annual ? tier.annualCadence : tier.cadence
+            const billed = annual ? tier.annualBilled : null
             const badge = tier.comingSoon ? 'Coming Soon' : tier.highlight ? 'Most popular' : null
             return (
               <article
@@ -64,9 +68,10 @@ export function PricingSection() {
                     </span>
                   )}
                 </div>
-                <p className="mt-4 flex min-h-[3.75rem] flex-col items-center gap-1 text-center text-ink xl:mt-0">
+                <p className="mt-4 flex min-h-[4.75rem] flex-col items-center gap-1 text-center text-ink xl:mt-0">
                   <span className="font-display text-4xl leading-none">{price}</span>
-                  {cadence ? <span className="text-sm leading-none text-ink/60">{cadence.trim()}</span> : null}
+                  <span className="min-h-4 text-sm leading-none text-ink/60">{cadence ? cadence.trim() : '\u00a0'}</span>
+                  <span className="min-h-4 text-xs leading-none text-ink/50">{billed ?? '\u00a0'}</span>
                 </p>
                 <ul className="mt-5 flex-1 space-y-2 text-sm text-ink/80 xl:mt-0">
                   {tier.features.map((feature) => (
@@ -79,7 +84,7 @@ export function PricingSection() {
                     className={`${CTA_CLASS} bg-violet text-white`}
                     onClick={() => setCoachWaitlist(!coachWaitlist)}
                   >
-                    {coachWaitlist ? 'On the waitlist' : 'Join the waitlist'}
+                    {coachWaitlist ? 'On the VIP waitlist' : tier.cta}
                   </button>
                 ) : (
                   <Link

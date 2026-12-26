@@ -7,7 +7,8 @@ import { getRoomsForDate } from '../data/rooms'
 import { useApp } from '../context/app-context'
 import { formatRoomTime } from '../lib/format'
 import { matchPeers } from '../services/matching'
-import { canAccessMatching, planLabel, weeklyRoomLimit } from '../services/plan'
+import { canAccessMatching, monthlyRoomLimit, planLabel, weeklyRoomLimit } from '../services/plan'
+import { roomsUsedThisMonth } from '../services/rooms'
 import { filterRooms } from '../services/rooms'
 import type { VideoProvider } from '../types'
 
@@ -22,7 +23,9 @@ export function RoomsPage() {
   const [note, setNote] = useState('Would you like a 20-minute practice chat this week?')
   const [today] = useState(() => new Date())
   const rooms = useMemo(() => filterRooms(getRoomsForDate(today), { level, interest }), [today, level, interest])
-  const limit = weeklyRoomLimit(app.plan)
+  const weeklyLimit = weeklyRoomLimit(app.plan)
+  const monthlyLimit = monthlyRoomLimit(app.plan)
+  const monthlyCount = roomsUsedThisMonth(app.weeklyRsvps, today)
   const matches = useMemo(() => {
     const profile = app.profile ?? {
       displayName: 'Guest',
@@ -72,7 +75,11 @@ export function RoomsPage() {
         </button>
         <span className="rounded-full bg-warm px-3 py-2 text-sm text-violet">
           {planLabel(app.plan)} ·{' '}
-          {limit === null ? 'Unlimited rooms this week' : `${app.weeklyCount} / ${limit} rooms used this week`}
+          {monthlyLimit !== null
+            ? `${monthlyCount} / ${monthlyLimit} room used this month`
+            : weeklyLimit === null
+              ? 'Unlimited rooms this week'
+              : `${app.weeklyCount} / ${weeklyLimit} rooms used this week`}
         </span>
       </div>
 

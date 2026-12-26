@@ -35,6 +35,10 @@ describe('app routes', () => {
     expect(screen.getByRole('heading', { name: 'Premium' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'VIP' })).toBeInTheDocument()
     expect(screen.getByText(/start free and upgrade anytime as your confidence grows/i)).toBeInTheDocument()
+    expect(screen.getByText(/save 25%/i)).toBeInTheDocument()
+    expect(screen.getByText('$12')).toBeInTheDocument()
+    expect(screen.getByText('$24')).toBeInTheDocument()
+    expect(screen.getByText('$49')).toBeInTheDocument()
     expect(screen.queryByText(/^forever$/i)).not.toBeInTheDocument()
   })
 
@@ -56,7 +60,7 @@ describe('app routes', () => {
 
     renderAt('/rooms')
     expect(screen.getByRole('heading', { name: /drop-in rooms and smart matching/i })).toBeInTheDocument()
-    expect(screen.getByText(/0 \/ 2 rooms used this week/i)).toBeInTheDocument()
+    expect(screen.getByText(/0 \/ 1 room used this month/i)).toBeInTheDocument()
   })
 
   it('lets a learner answer the first quiz question', async () => {
@@ -105,8 +109,7 @@ describe('app routes', () => {
     const rsvpButtons = screen.getAllByRole('button', { name: /^rsvp$/i })
     await user.click(rsvpButtons[0])
     await user.click(screen.getAllByRole('button', { name: /^rsvp$/i })[0])
-    await user.click(screen.getAllByRole('button', { name: /^rsvp$/i })[0])
-    expect(screen.getAllByText(/free plan includes 2 drop-in rooms per week/i).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/free plan includes 1 drop-in room per month/i).length).toBeGreaterThan(0)
   })
 
   it('shows an empty state when library search has no matches', async () => {

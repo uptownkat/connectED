@@ -71,8 +71,8 @@ export function LibraryPage() {
       {!canAccessFullLibrary(plan) ? (
         <div className="mt-6">
           <UpgradePrompt
-            title="Two preview lessons are free"
-            body="Basic and Premium unlock the full video library and practice exercises. Use the demo plan switcher to preview the gated lessons."
+            title="Preview lessons are included"
+            body="Basic includes limited practice library access. Premium unlocks the full video library and practice exercises. Use the demo plan switcher to preview the gated lessons."
           />
         </div>
       ) : null}
@@ -93,7 +93,7 @@ export function LibraryPage() {
                 {lesson.freePreview ? (
                   <span className="rounded-full bg-blue/15 px-2 py-1 text-xs font-semibold text-blue">Free preview</span>
                 ) : locked ? (
-                  <span className="rounded-full bg-lavender px-2 py-1 text-xs font-semibold text-purple">Basic</span>
+                  <span className="rounded-full bg-lavender px-2 py-1 text-xs font-semibold text-purple">Premium</span>
                 ) : null}
               </div>
               <h2 className="mt-2 font-display text-2xl text-purple">{lesson.title}</h2>

@@ -1,6 +1,6 @@
 import { weekKey } from '../data/rooms'
 import type { DropInRoom, PlanId } from '../types'
-import { weeklyRoomLimit } from './plan'
+import { monthlyRoomLimit, weeklyRoomLimit } from './plan'
 
 export interface RoomFilters {
   level: string
@@ -35,14 +35,34 @@ export function canRsvpToRoom(options: {
   if (current.includes(options.roomId)) {
     return { allowed: true }
   }
+  const monthlyLimit = monthlyRoomLimit(options.plan)
+  if (monthlyLimit !== null && roomsUsedThisMonth(options.weeklyRsvps, date) >= monthlyLimit) {
+    return {
+      allowed: false,
+      reason: `Free plan includes ${monthlyLimit} drop-in room per month. Upgrade for more rooms.`,
+    }
+  }
   const limit = weeklyRoomLimit(options.plan)
   if (limit !== null && current.length >= limit) {
     return {
       allowed: false,
-      reason: `Free plan includes ${limit} drop-in rooms per week. Upgrade for unlimited rooms.`,
+      reason: `Basic plan includes ${limit} drop-in rooms per week. Upgrade for unlimited rooms.`,
     }
   }
   return { allowed: true }
+}
+
+export function roomsUsedThisMonth(
+  weeklyRsvps: Record<string, string[]>,
+  date = new Date(),
+): number {
+  const keys = new Set<string>()
+  const cursor = new Date(date.getFullYear(), date.getMonth(), 1)
+  while (cursor.getMonth() === date.getMonth()) {
+    keys.add(weekKey(cursor))
+    cursor.setDate(cursor.getDate() + 1)
+  }
+  return [...keys].reduce((sum, key) => sum + (weeklyRsvps[key]?.length ?? 0), 0)
 }
 
 export function toggleWeeklyRsvp(

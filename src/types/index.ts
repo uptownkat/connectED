@@ -190,6 +190,7 @@ export interface PricingTier {
   cadence?: string
   annualPriceLabel?: string
   annualCadence?: string
+  annualBilled?: string
   highlight?: boolean
   comingSoon?: boolean
   features: string[]

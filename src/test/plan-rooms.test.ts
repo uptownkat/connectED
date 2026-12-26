@@ -10,7 +10,8 @@ describe('plan gating', () => {
   it('treats founding and paid as paid access', () => {
     expect(isPaidPlan('free')).toBe(false)
     expect(isPaidPlan('founding')).toBe(true)
-    expect(weeklyRoomLimit('free')).toBe(2)
+    expect(weeklyRoomLimit('free')).toBeNull()
+    expect(weeklyRoomLimit('founding')).toBe(3)
     expect(weeklyRoomLimit('paid')).toBeNull()
     expect(canAccessMatching('free')).toBe(false)
     expect(canAccessMatching('founding')).toBe(false)
@@ -58,7 +59,8 @@ describe('library and matching', () => {
     expect(free).toHaveLength(2)
     expect(canOpenLesson('free', LIBRARY_LESSONS[0])).toBe(true)
     expect(canOpenLesson('free', LIBRARY_LESSONS[2])).toBe(false)
-    expect(canOpenLesson('founding', LIBRARY_LESSONS[2])).toBe(true)
+    expect(canOpenLesson('founding', LIBRARY_LESSONS[2])).toBe(false)
+    expect(canOpenLesson('paid', LIBRARY_LESSONS[2])).toBe(true)
   })
 
   it('filters lessons by search text', () => {
