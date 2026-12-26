@@ -35,6 +35,7 @@ describe('app routes', () => {
     expect(within(marketingNav).getByRole('link', { name: /^rooms$/i })).toHaveAttribute('href', '/#rooms')
     expect(within(marketingNav).getByRole('link', { name: /^pricing$/i })).toHaveAttribute('href', '/#pricing')
     expect(within(marketingNav).getByRole('link', { name: /^about$/i })).toHaveAttribute('href', '/about')
+    expect(within(marketingNav).getByRole('link', { name: /^faq$/i })).toHaveAttribute('href', '/faq')
     expect(within(marketingNav).queryByRole('link', { name: /^library$/i })).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: /start free to join a room/i })).toHaveAttribute('href', '/onboarding')
     expect(screen.getByRole('link', { name: /start free to preview the library/i })).toHaveAttribute('href', '/onboarding')
@@ -49,10 +50,13 @@ describe('app routes', () => {
     expect(screen.getByRole('heading', { name: /quick assessment & profile/i })).toBeInTheDocument()
     expect(screen.getByText(/a language is not just words/i)).toBeInTheDocument()
     expect(screen.getByText(/copyright © 2026 connect-ed/i)).toBeInTheDocument()
-    expect(within(screen.getByRole('navigation', { name: /footer/i })).getByRole('link', { name: /^about$/i })).toHaveAttribute(
-      'href',
-      '/about',
-    )
+    const footerNav = screen.getByRole('navigation', { name: /footer/i })
+    expect(within(footerNav).getByRole('link', { name: /^about$/i })).toHaveAttribute('href', '/about')
+    expect(within(footerNav).getByRole('link', { name: /^faq$/i })).toHaveAttribute('href', '/faq')
+    expect(within(footerNav).getByRole('link', { name: /^guidelines$/i })).toHaveAttribute('href', '/guidelines')
+    expect(within(footerNav).getByRole('link', { name: /^contact$/i })).toHaveAttribute('href', '/contact')
+    expect(within(footerNav).getByRole('link', { name: /^privacy$/i })).toHaveAttribute('href', '/privacy')
+    expect(within(footerNav).getByRole('link', { name: /^terms$/i })).toHaveAttribute('href', '/terms')
     expect(screen.getByRole('heading', { name: 'Basic' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Premium' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'VIP' })).toBeInTheDocument()
@@ -108,6 +112,51 @@ describe('app routes', () => {
     expect(screen.getByText('Today’s rooms')).toBeInTheDocument()
     expect(screen.getAllByRole('link', { name: /open rooms dashboard/i }).every((link) => link.getAttribute('href') === '/rooms')).toBe(true)
     expect(screen.getByRole('link', { name: /browse the library/i })).toHaveAttribute('href', '/library')
+  })
+
+  it('renders the public FAQ, guidelines, contact, privacy, and terms pages', async () => {
+    const user = userEvent.setup()
+    const { unmount } = renderAt('/faq')
+    expect(screen.getByRole('heading', { name: /questions, answered simply/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /do i need to be fluent to join/i })).toHaveAttribute('aria-expanded', 'true')
+    await user.click(screen.getByRole('tab', { name: /plans & billing/i }))
+    expect(screen.getByRole('button', { name: /what plans are available/i })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /do i need to be fluent to join/i })).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /what plans are available/i }))
+    expect(screen.getByText(/free is \$0 and includes 1 drop-in room per month/i)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /still have a question/i })).toBeInTheDocument()
+    unmount()
+
+    const guidelines = renderAt('/guidelines')
+    expect(screen.getByRole('heading', { name: /a welcoming space to practice out loud/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /encourage every voice/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /need to report an issue/i })).toBeInTheDocument()
+    guidelines.unmount()
+
+    const contact = renderAt('/contact')
+    expect(screen.getByRole('heading', { name: /we’d love to hear from you/i })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /^submit$/i }))
+    expect(screen.getByText(/please enter your name/i)).toBeInTheDocument()
+    await user.type(screen.getByLabelText(/full name/i), 'Amina')
+    await user.type(screen.getByLabelText(/^email$/i), 'amina@example.com')
+    await user.type(screen.getByLabelText(/message/i), 'I have a billing question.')
+    await user.click(screen.getByRole('button', { name: /^submit$/i }))
+    expect(screen.getByRole('heading', { name: /thanks, amina/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /send from your email app/i })).toHaveAttribute(
+      'href',
+      expect.stringContaining('mailto:contact@connect-ED.app'),
+    )
+    contact.unmount()
+
+    const privacy = renderAt('/privacy')
+    expect(screen.getByRole('heading', { name: /how we handle your information/i })).toBeInTheDocument()
+    expect(screen.getByText(/effective date: december 2026/i)).toBeInTheDocument()
+    expect(screen.getByText(/we never sell personal data/i)).toBeInTheDocument()
+    privacy.unmount()
+
+    renderAt('/terms')
+    expect(screen.getByRole('heading', { name: /the agreement for using connect-ed/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /community guidelines/i })).toHaveAttribute('href', '/guidelines')
   })
 
   it('opens onboarding and keeps member routes behind the sign-up wall', () => {

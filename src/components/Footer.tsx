@@ -5,11 +5,11 @@ import { Wordmark } from './Wordmark'
 const FOOTER_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
-  { label: 'Rooms', to: '/rooms' },
-  { label: 'Library', to: '/library' },
-  { label: 'Terms', href: '/#terms' },
-  { label: 'Privacy', href: '/#privacy' },
-  { label: 'Contact', href: 'mailto:contact@connect-ED.app' },
+  { label: 'FAQ', to: '/faq' },
+  { label: 'Guidelines', to: '/guidelines' },
+  { label: 'Contact', to: '/contact' },
+  { label: 'Privacy', to: '/privacy' },
+  { label: 'Terms', to: '/terms' },
 ] as const
 
 function SocialIcon({ label, children }: { label: string; children: ReactNode }) {
@@ -34,17 +34,11 @@ export function Footer() {
           contact@connect-ED.app
         </a>
         <nav aria-label="Footer" className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
-          {FOOTER_LINKS.map((link) =>
-            'href' in link ? (
-              <a key={link.label} href={link.href} className="text-white/85 hover:text-white">
-                {link.label}
-              </a>
-            ) : (
-              <Link key={link.label} to={link.to} className="text-white/85 hover:text-white">
-                {link.label}
-              </Link>
-            ),
-          )}
+          {FOOTER_LINKS.map((link) => (
+            <Link key={link.label} to={link.to} className="text-white/85 hover:text-white">
+              {link.label}
+            </Link>
+          ))}
         </nav>
         <div className="mt-6 flex items-center gap-3">
           <SocialIcon label="Facebook">
@@ -65,13 +59,6 @@ export function Footer() {
             </svg>
           </SocialIcon>
         </div>
-        <p id="terms" className="mt-8 max-w-xl text-xs text-white/70">
-          Terms: practice rooms are for respectful conversation. Questions about membership can be sent to
-          contact@connect-ED.app.
-        </p>
-        <p id="privacy" className="mt-2 max-w-xl text-xs text-white/70">
-          Privacy: profile details are used to match practice partners. Contact us to ask what is stored.
-        </p>
         <p className="mt-6 text-sm text-white/75">Copyright © 2026 connect-ED</p>
       </div>
     </footer>

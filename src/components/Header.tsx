@@ -19,6 +19,7 @@ const MARKETING_LINKS = [
   { to: '/#rooms', label: 'Rooms' },
   { to: '/#pricing', label: 'Pricing' },
   { to: '/about', label: 'About' },
+  { to: '/faq', label: 'FAQ' },
 ]
 
 export function Header() {
@@ -28,7 +29,10 @@ export function Header() {
   const [signInOpen, setSignInOpen] = useState(false)
 
   useEffect(() => {
-    if (!location.hash) return
+    if (!location.hash) {
+      window.scrollTo?.({ top: 0, left: 0 })
+      return
+    }
     const target = document.getElementById(location.hash.slice(1))
     target?.scrollIntoView({ block: 'start' })
   }, [location.pathname, location.hash])
@@ -51,7 +55,7 @@ export function Header() {
                 </NavLink>
               ))
             : MARKETING_LINKS.map((link) =>
-                link.to === '/about' ? (
+                link.to === '/about' || link.to === '/faq' ? (
                   <NavLink
                     key={link.to}
                     to={link.to}
