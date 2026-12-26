@@ -161,7 +161,7 @@ export function FaqPage() {
 
         <section className="py-24 lg:py-32">
           <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 px-4 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-4 lg:sticky lg:top-28">
+            <div className="mix-blend-multiply lg:col-span-4 lg:sticky lg:top-28">
               <img
                 src={faqThinkingVector}
                 alt="A person thinking beside a question-mark cloud"
