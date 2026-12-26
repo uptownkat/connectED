@@ -130,10 +130,21 @@ describe('app routes', () => {
     unmount()
 
     const guidelines = renderAt('/guidelines')
-    expect(screen.getByRole('heading', { name: /a welcoming space to practice out loud/i })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: /encourage every voice/i })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: /need to report an issue/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /^community guidelines$/i })).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        /clear rules that keep every connect-ed practice room safe, polite, and welcoming for learners from every country/i,
+      ),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /globe with peer avatars/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /encourage every speaker/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /give everyone time to talk/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /be polite and respectful/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /protect everyone's privacy/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /join ready to speak/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /need to report a problem/i })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /ready to join a practice room/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /go to the contact page/i })).toHaveAttribute('href', '/contact')
     guidelines.unmount()
 
     const contact = renderAt('/contact')

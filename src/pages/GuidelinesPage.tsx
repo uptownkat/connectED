@@ -1,165 +1,117 @@
-import type { ReactNode } from 'react'
+import { ArrowRight, Clock, Heart, Lock, MessageCircle, Mic, Shield } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import guidelinesGlobeVector from '../assets/guidelines-globe-vector.jpg'
 
 const RULES = [
   {
-    title: 'Encourage every voice',
-    body: 'Mistakes are how fluency grows. Never mock accents, pacing, or grammar.',
-    icon: <VoiceIcon />,
+    title: 'Encourage every speaker',
+    body: 'Mistakes are how people learn. Never laugh at accents, speed, or grammar.',
+    icon: MessageCircle,
   },
   {
-    title: 'Share the floor',
-    body: 'Follow the in-call guide so everyone gets comfortable speaking time.',
-    icon: <FloorIcon />,
+    title: 'Give everyone time to talk',
+    body: 'Use the room guide so each person has equal time to speak.',
+    icon: Clock,
   },
   {
-    title: 'Keep it respectful',
-    body: 'Zero harassment, hate speech, spam, or unwanted personal messages.',
-    icon: <RespectIcon />,
+    title: 'Be polite and respectful',
+    body: 'No harassment, hate speech, spam, or unwanted private messages.',
+    icon: Heart,
   },
   {
-    title: 'Protect everyone’s privacy',
-    body: 'Never record sessions without everyone’s consent or share another member’s details.',
-    icon: <PrivacyIcon />,
+    title: "Protect everyone's privacy",
+    body: "Never record a session without everyone's permission, and never share another member's personal details.",
+    icon: Lock,
   },
   {
-    title: 'Show up ready to talk',
-    body: 'Test your mic, pick a quiet spot when you can, and step out early if plans change.',
-    icon: <ReadyIcon />,
+    title: 'Join ready to speak',
+    body: 'Check your microphone before joining, choose a quiet spot when possible, and leave early if your plans change.',
+    icon: Mic,
   },
 ]
 
-function IconBadge({ children }: { children: ReactNode }) {
-  return (
-    <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F4F2FA]">
-      <svg viewBox="0 0 52 52" className="h-11 w-11" fill="none" aria-hidden="true">
-        {children}
-      </svg>
-    </span>
-  )
-}
-
-function VoiceIcon() {
-  return (
-    <IconBadge>
-      <path
-        d="M12 18h18a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-6l-5 4v-4h-7a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4Z"
-        stroke="#33015D"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <path d="M34 16h6a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-2" stroke="#F5C518" strokeWidth="2" strokeLinecap="round" />
-      <path d="M17 25h10M17 30h7" stroke="#417FCF" strokeWidth="2" strokeLinecap="round" />
-    </IconBadge>
-  )
-}
-
-function FloorIcon() {
-  return (
-    <IconBadge>
-      <circle cx="18" cy="20" r="4" stroke="#33015D" strokeWidth="2" />
-      <circle cx="34" cy="20" r="4" stroke="#417FCF" strokeWidth="2" />
-      <path d="M10 36c1.4-4.2 4-6.2 8-6.2s6.6 2 8 6.2" stroke="#33015D" strokeWidth="2" strokeLinecap="round" />
-      <path d="M26 36c1.4-4.2 4-6.2 8-6.2s6.6 2 8 6.2" stroke="#417FCF" strokeWidth="2" strokeLinecap="round" />
-      <path d="M24 14h4" stroke="#F5C518" strokeWidth="2" strokeLinecap="round" />
-    </IconBadge>
-  )
-}
-
-function RespectIcon() {
-  return (
-    <IconBadge>
-      <path
-        d="M26 40s-12-7.2-12-16.2A7.2 7.2 0 0 1 26 18a7.2 7.2 0 0 1 12 5.8C38 32.8 26 40 26 40Z"
-        stroke="#33015D"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <path d="M22 26.5 25 29.5 31 23" stroke="#F5C518" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </IconBadge>
-  )
-}
-
-function PrivacyIcon() {
-  return (
-    <IconBadge>
-      <rect x="14" y="22" width="24" height="18" rx="3" stroke="#33015D" strokeWidth="2" />
-      <path d="M19 22v-4a7 7 0 0 1 14 0v4" stroke="#417FCF" strokeWidth="2" />
-      <circle cx="26" cy="31" r="2.2" fill="#F5C518" />
-    </IconBadge>
-  )
-}
-
-function ReadyIcon() {
-  return (
-    <IconBadge>
-      <rect x="20" y="10" width="12" height="20" rx="6" stroke="#33015D" strokeWidth="2" />
-      <path d="M16 26a10 10 0 0 0 20 0" stroke="#417FCF" strokeWidth="2" strokeLinecap="round" />
-      <path d="M26 36v6M21 42h10" stroke="#F5C518" strokeWidth="2" strokeLinecap="round" />
-    </IconBadge>
-  )
-}
+const CARD_SPANS = [
+  'md:col-span-2',
+  'md:col-span-2',
+  'md:col-span-2',
+  'md:col-span-2 md:col-start-2',
+  'md:col-span-2 md:col-start-4',
+]
 
 export function GuidelinesPage() {
   return (
     <div>
-      <section className="bg-[#EEF3F8] py-24 lg:py-32">
-        <div className="mx-auto max-w-3xl px-4 text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-magenta">Community guidelines</p>
-          <h1 className="mt-3 font-display text-4xl leading-tight text-purple sm:text-5xl">
-            A welcoming space to practice out loud.
-          </h1>
-          <p className="mt-5 text-lg text-ink/80">
-            These simple agreements keep every room kind, balanced, and easy to join—whether it is your first
-            conversation or your fiftieth.
-          </p>
+      <section className="bg-gradient-to-b from-[#DFF4EE] via-[#ECF8F5] to-[#F7FCFA] py-24 lg:py-32">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h1 className="font-display text-4xl leading-tight text-purple sm:text-5xl">Community Guidelines</h1>
+            <p className="mt-5 max-w-xl text-lg text-ink/80">
+              Clear rules that keep every connect-ED practice room safe, polite, and welcoming for learners from every
+              country.
+            </p>
+          </div>
+          <img
+            src={guidelinesGlobeVector}
+            alt="A globe with peer avatars and speech bubbles"
+            className="mx-auto w-full max-w-xl object-contain mix-blend-multiply"
+          />
         </div>
       </section>
 
       <section className="bg-white py-24 lg:py-32">
-        <div className="mx-auto grid max-w-6xl gap-5 px-4 md:grid-cols-2">
-          {RULES.map((rule) => (
-            <article key={rule.title} className="rounded-3xl border border-[#E6E1F0] bg-white p-6 shadow-sm">
-              {rule.icon}
-              <h2 className="mt-5 font-display text-2xl text-purple">{rule.title}</h2>
-              <p className="mt-3 text-ink/80">{rule.body}</p>
-            </article>
-          ))}
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-7 px-4 md:grid-cols-6">
+          {RULES.map((rule, index) => {
+            const Icon = rule.icon
+            return (
+              <article
+                key={rule.title}
+                className={`rounded-3xl border border-[#D7EDE6] bg-white p-6 shadow-sm ${CARD_SPANS[index]}`}
+              >
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E6F5F0] text-[#0D9488]">
+                  <Icon size={22} aria-hidden="true" />
+                </span>
+                <h2 className="mt-5 font-display text-2xl text-purple">{rule.title}</h2>
+                <p className="mt-3 text-ink/80">{rule.body}</p>
+              </article>
+            )
+          })}
         </div>
       </section>
 
-      <section className="bg-[#FAF1F6] py-24 lg:py-32">
-        <div className="mx-auto max-w-3xl px-4">
-          <article className="rounded-3xl bg-white p-8 shadow-sm">
-            <h2 className="font-display text-3xl text-purple">Need to report an issue?</h2>
-            <p className="mt-4 text-ink/80">
-              If a conversation feels uncomfortable or someone breaks these guidelines, tell us. Email{' '}
-              <a href="mailto:contact@connect-ED.app" className="font-semibold text-magenta hover:text-purple">
-                contact@connect-ED.app
-              </a>{' '}
-              or use the{' '}
-              <Link to="/contact" className="font-semibold text-magenta hover:text-purple">
-                contact page
-              </Link>
-              . We review every report and follow up as quickly as we can.
-            </p>
-          </article>
-        </div>
+      <section className="bg-[#EBF7F4] py-20 lg:py-24">
+        <article className="mx-auto max-w-3xl rounded-3xl bg-white px-6 py-10 text-center shadow-sm sm:px-10">
+          <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E6F5F0] text-[#0D9488]">
+            <Shield size={26} aria-hidden="true" />
+          </span>
+          <h2 className="mt-5 font-display text-3xl text-purple">Need to report a problem?</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-ink/80">
+            If a conversation feels uncomfortable or someone breaks these rules, let us know. Email{' '}
+            <a href="mailto:contact@connect-ED.app" className="font-semibold text-[#0F766E] hover:text-purple">
+              contact@connect-ED.app
+            </a>{' '}
+            or use the Contact page. We review every report quickly.
+          </p>
+          <Link
+            to="/contact"
+            className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#0F766E] px-5 py-3 text-sm font-semibold text-white hover:bg-[#115E59]"
+          >
+            Go to the Contact page <ArrowRight size={16} />
+          </Link>
+        </article>
       </section>
 
-      <section className="bg-[#EAE6FA] py-24 lg:py-28">
+      <section className="bg-[#0F766E] py-24 lg:py-28">
         <div className="mx-auto max-w-3xl px-4 text-center">
-          <h2 className="font-display text-3xl text-purple sm:text-4xl">Ready to join a practice room?</h2>
-          <p className="mt-4 text-lg text-ink/80">
-            Start free with the 2-minute English quiz. No credit card is required.
+          <h2 className="font-display text-3xl text-white sm:text-4xl">Ready to join a practice room?</h2>
+          <p className="mt-4 text-lg text-[#DFF4EE]">
+            Take the 2-minute English quiz and start practicing with respectful peers.
           </p>
           <div className="mt-8 inline-flex flex-wrap items-center justify-center gap-3 rounded-full bg-white p-2 shadow-md">
             <Link
               to="/onboarding"
-              className="inline-flex items-center gap-2 rounded-full bg-purple px-5 py-3 text-sm font-semibold text-white hover:bg-magenta"
+              className="inline-flex items-center gap-2 rounded-full bg-[#45397c] px-5 py-3 text-sm font-semibold text-white hover:bg-purple"
             >
-              Take the English quiz <ArrowRight size={16} />
+              Take the English quiz →
             </Link>
             <Link
               to="/#pricing"
