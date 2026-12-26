@@ -1,23 +1,31 @@
 import { ArrowRight, Play } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import aboutBenefitsCall from '../assets/about-benefits-call.jpg'
+import aboutHeroGlobal from '../assets/about-hero-global.jpg'
+
+const CITIES = ['Seoul', 'São Paulo', 'Madrid', 'Tokyo', 'Warsaw', 'Mexico City']
 
 const PILLARS = [
   {
     title: 'Peer-to-Peer Practice',
     body: 'Practice live with global peers at your level so speaking English feels social, supportive, and natural.',
+    icon: <PeerPracticeIcon />,
   },
   {
     title: 'Conversation Guides',
     body: 'Structured in-call talking points and idiom prompts designed to keep every session flowing smoothly.',
+    icon: <GuidesIcon />,
   },
   {
     title: 'Practice Exercises',
     body: 'Bite-sized videos and everyday expressions to reinforce what you learn between live conversations.',
+    icon: <ExercisesIcon />,
   },
   {
     title: 'Network of Conversation Partners',
     body: 'Smart matching across time zones, interests, and proficiency levels so you build real friendships.',
+    icon: <NetworkIcon />,
   },
 ]
 
@@ -25,20 +33,143 @@ const BENEFITS = [
   {
     title: 'Compatible Speaking Partners',
     body: 'Based on your proficiency assessment, you practice with learners at a similar level—creating a balanced, comfortable flow in every session.',
+    icon: <PartnersBadgeIcon />,
   },
   {
     title: 'Instructor-Led Sessions (VIP)',
     body: 'Get guidance, constructive feedback, and natural-phrasing corrections from native instructors to level up faster.',
+    icon: <InstructorBadgeIcon />,
   },
   {
     title: 'Improve Social Skills in English',
     body: 'Gain the confidence to comfortably start and hold conversations in English. The more you participate, the faster your fluency grows.',
+    icon: <SocialBadgeIcon />,
   },
   {
     title: 'Structured & Balanced Path',
     body: 'Combining passive listening and active live speaking using English as it’s actually spoken in everyday life.',
+    icon: <PathBadgeIcon />,
   },
 ]
+
+function IconFrame({ children }: { children: ReactNode }) {
+  return (
+    <svg viewBox="0 0 52 52" className="h-[42px] w-[42px]" fill="none" aria-hidden="true">
+      {children}
+    </svg>
+  )
+}
+
+function PeerPracticeIcon() {
+  return (
+    <IconFrame>
+      <rect x="8" y="12" width="24" height="18" rx="3" stroke="#417FCF" strokeWidth="1.6" />
+      <circle cx="16" cy="21" r="3.2" stroke="#417FCF" strokeWidth="1.6" />
+      <path d="M21.5 24.5c.7-1.6 1.8-2.4 3.2-2.4" stroke="#417FCF" strokeWidth="1.6" strokeLinecap="round" />
+      <rect x="20" y="20" width="24" height="18" rx="3" stroke="#33015D" strokeWidth="1.6" />
+      <circle cx="28.5" cy="29" r="3.2" stroke="#33015D" strokeWidth="1.6" />
+      <path d="M34 32.4c.8-1.7 2-2.5 3.5-2.5s2.7.8 3.5 2.5" stroke="#33015D" strokeWidth="1.6" strokeLinecap="round" />
+    </IconFrame>
+  )
+}
+
+function GuidesIcon() {
+  return (
+    <IconFrame>
+      <rect x="13" y="8" width="26" height="36" rx="3" stroke="#33015D" strokeWidth="1.6" />
+      <path d="M20 8.5h12v4H20z" stroke="#33015D" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M19 20h14M19 26h14M19 32h9" stroke="#417FCF" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M19 38.5 21.2 40.6 25.5 36" stroke="#33015D" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </IconFrame>
+  )
+}
+
+function ExercisesIcon() {
+  return (
+    <IconFrame>
+      <path d="M12 14h16a3 3 0 0 1 3 3v24H15a3 3 0 0 1-3-3V14Z" stroke="#33015D" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M31 17h9a3 3 0 0 1 3 3v21H31" stroke="#417FCF" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M18 22h8M18 27h8" stroke="#417FCF" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="36.5" cy="33.5" r="6" stroke="#33015D" strokeWidth="1.6" />
+      <path d="M35 31.2v4.6l3.6-2.3-3.6-2.3Z" fill="#417FCF" />
+    </IconFrame>
+  )
+}
+
+function NetworkIcon() {
+  return (
+    <IconFrame>
+      <circle cx="26" cy="26" r="11" stroke="#33015D" strokeWidth="1.6" />
+      <path
+        d="M15.5 26h21M26 15.2c3.2 3.2 4.8 6.8 4.8 10.8S29.2 33.6 26 36.8C22.8 33.6 21.2 30 21.2 26S22.8 18.4 26 15.2Z"
+        stroke="#417FCF"
+        strokeWidth="1.6"
+      />
+      <circle cx="10" cy="16" r="3.1" stroke="#33015D" strokeWidth="1.6" />
+      <path d="M6.4 22.2c.8-1.8 2.1-2.7 3.6-2.7s2.8.9 3.6 2.7" stroke="#33015D" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="42" cy="16" r="3.1" stroke="#33015D" strokeWidth="1.6" />
+      <path d="M38.4 22.2c.8-1.8 2.1-2.7 3.6-2.7s2.8.9 3.6 2.7" stroke="#33015D" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="26" cy="43.5" r="3.1" stroke="#33015D" strokeWidth="1.6" />
+      <path d="M22.4 49.4c.8-1.7 2.1-2.6 3.6-2.6s2.8.9 3.6 2.6" stroke="#33015D" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M13.2 18.6 18.4 22M38.8 18.6 33.6 22M26 37.2v3.2" stroke="#417FCF" strokeWidth="1.6" strokeLinecap="round" />
+    </IconFrame>
+  )
+}
+
+function BadgeFrame({ children }: { children: ReactNode }) {
+  return (
+    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-purple text-white">
+      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+        {children}
+      </svg>
+    </span>
+  )
+}
+
+function PartnersBadgeIcon() {
+  return (
+    <BadgeFrame>
+      <circle cx="9" cy="9" r="2.4" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="15.5" cy="9.5" r="2.1" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M4.8 18c.7-2.4 2.3-3.6 4.2-3.6s3.5 1.2 4.2 3.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M13.2 17.4c.5-1.6 1.6-2.4 3-2.4 1.5 0 2.6.9 3.1 2.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </BadgeFrame>
+  )
+}
+
+function InstructorBadgeIcon() {
+  return (
+    <BadgeFrame>
+      <circle cx="12" cy="8.2" r="2.6" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M6.5 18.2c.8-2.8 2.7-4.2 5.5-4.2s4.7 1.4 5.5 4.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M16.8 6.2 19 4.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </BadgeFrame>
+  )
+}
+
+function SocialBadgeIcon() {
+  return (
+    <BadgeFrame>
+      <path
+        d="M6 8.5h8.5A2.5 2.5 0 0 1 17 11v3.2a2.5 2.5 0 0 1-2.5 2.5H11l-2.4 2v-2H6A2.5 2.5 0 0 1 3.5 14.2V11A2.5 2.5 0 0 1 6 8.5Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path d="M18.2 7.2h.2A2.3 2.3 0 0 1 20.7 9.5v2.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </BadgeFrame>
+  )
+}
+
+function PathBadgeIcon() {
+  return (
+    <BadgeFrame>
+      <path d="M5 16.5c2.2-4.8 4.4-7.2 7-7.2s4.8 2.4 7 7.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="12" cy="8" r="2.2" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M8.2 18.5h7.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </BadgeFrame>
+  )
+}
 
 function ExplainerVideo() {
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -61,7 +192,7 @@ function ExplainerVideo() {
       <div className="relative overflow-hidden rounded-2xl border border-[#D5DCE6] bg-white shadow-sm">
         <video
           ref={videoRef}
-          className="aspect-video w-full bg-white"
+          className="aspect-video w-full bg-white object-cover"
           playsInline
           preload="metadata"
           poster={`${import.meta.env.BASE_URL}videos/connect-ed-explainer-poster.jpg`}
@@ -74,14 +205,15 @@ function ExplainerVideo() {
         {started ? null : (
           <button
             type="button"
-            aria-label="Play how connect-ED works"
-            className="absolute inset-0 flex items-center justify-center bg-white/10"
+            aria-label="Watch explainer · 1:24"
+            className="absolute inset-0 bg-[linear-gradient(180deg,transparent_62%,rgba(22,3,38,0.28)_100%)]"
             onClick={() => {
               void startPlayback()
             }}
           >
-            <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-purple text-white shadow-md shadow-purple/25">
-              <Play size={26} className="ml-0.5 fill-current" aria-hidden="true" />
+            <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full bg-purple px-4 py-2 text-sm font-semibold text-white shadow-md shadow-black/25">
+              <Play size={14} className="fill-current" aria-hidden="true" />
+              Watch explainer · 1:24
             </span>
           </button>
         )}
@@ -97,15 +229,32 @@ export function AboutPage() {
   return (
     <div>
       <section className="bg-[linear-gradient(180deg,#E6EEF6_0%,#F5F8FC_100%)] py-24 lg:py-28">
-        <div className="mx-auto max-w-3xl px-4 text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-magenta">About connect-ED</p>
-          <h1 className="mt-3 font-display text-4xl leading-tight text-purple sm:text-5xl">
-            A structured and balanced path to fluency
-          </h1>
-          <p className="mt-5 text-lg text-ink/80">
-            Integrating both passive and active practice approaches, using English as spoken in everyday
-            life—a natural way to gain fluency through real human connection.
-          </p>
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-magenta">About connect-ED</p>
+            <h1 className="mt-3 font-display text-4xl leading-tight text-purple sm:text-5xl">
+              A structured and balanced path to fluency
+            </h1>
+            <p className="mt-5 max-w-xl text-lg text-ink/80">
+              Integrating both passive and active practice approaches, using English as spoken in everyday
+              life—a natural way to gain fluency through real human connection.
+            </p>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {CITIES.map((city) => (
+                <li
+                  key={city}
+                  className="rounded-full border border-white/80 bg-white/70 px-3 py-1.5 text-sm font-medium text-purple shadow-sm"
+                >
+                  {city}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <img
+            src={aboutHeroGlobal}
+            alt="A learner smiling during a four-person video conversation on a laptop"
+            className="aspect-[4/3] w-full rounded-3xl object-cover shadow-lg shadow-purple/10"
+          />
         </div>
       </section>
 
@@ -137,7 +286,10 @@ export function AboutPage() {
                 key={pillar.title}
                 className="flex h-full flex-col rounded-3xl border border-[#E6E1F0] bg-white p-6 shadow-sm shadow-black/10"
               >
-                <h3 className="font-display text-2xl text-purple">{pillar.title}</h3>
+                <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F4F2FA]">
+                  {pillar.icon}
+                </div>
+                <h3 className="mt-5 font-display text-2xl text-purple">{pillar.title}</h3>
                 <p className="mt-3 text-ink/80">{pillar.body}</p>
               </article>
             ))}
@@ -146,17 +298,36 @@ export function AboutPage() {
       </section>
 
       <section className="bg-[#FAF1F6] py-24 lg:py-28">
-        <div className="mx-auto max-w-6xl px-4">
-          <h2 className="max-w-2xl font-display text-3xl text-purple sm:text-4xl">
-            Built for real-world confidence
-          </h2>
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {BENEFITS.map((benefit) => (
-              <article key={benefit.title} className="flex h-full flex-col rounded-3xl bg-white p-6 shadow-sm">
-                <h3 className="font-display text-2xl text-purple">{benefit.title}</h3>
-                <p className="mt-3 text-ink/75">{benefit.body}</p>
-              </article>
-            ))}
+        <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
+          <div>
+            <img
+              src={aboutBenefitsCall}
+              alt="A learner smiling while taking notes during an online conversation"
+              className="aspect-[4/3] w-full rounded-3xl object-cover shadow-md"
+            />
+            <article className="mt-5 rounded-3xl bg-white p-5 shadow-sm">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-magenta">Sample in-call guide</p>
+              <p className="mt-3 font-display text-xl text-purple">
+                What’s a street food from your city everyone should try?
+              </p>
+              <p className="mt-4 inline-flex rounded-full bg-[#F4F2FA] px-3 py-1.5 text-sm font-semibold text-purple">
+                Idiom to try: “hit the spot”
+              </p>
+            </article>
+          </div>
+          <div>
+            <h2 className="font-display text-3xl text-purple sm:text-4xl">Built for real-world confidence</h2>
+            <div className="mt-8 grid gap-4">
+              {BENEFITS.map((benefit) => (
+                <article key={benefit.title} className="flex gap-4 rounded-3xl bg-white p-5 shadow-sm">
+                  {benefit.icon}
+                  <div>
+                    <h3 className="font-display text-2xl text-purple">{benefit.title}</h3>
+                    <p className="mt-2 text-ink/75">{benefit.body}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
