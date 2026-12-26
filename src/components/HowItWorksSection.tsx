@@ -97,7 +97,7 @@ function StepDivider() {
 
 export function HowItWorksSection() {
   return (
-    <section className="bg-[linear-gradient(180deg,#F4F8FB_0%,#F7FAFC_62%,#FAF1F6_100%)] py-24 lg:py-28">
+    <section id="how-it-works" className="scroll-mt-24 bg-[linear-gradient(180deg,#F4F8FB_0%,#F7FAFC_62%,#FAF1F6_100%)] py-24 lg:py-28">
       <div className="mx-auto max-w-6xl px-4">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-magenta">How it works</p>
         <h2 className="mt-2 max-w-2xl font-display text-3xl text-purple sm:text-4xl">

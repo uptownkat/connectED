@@ -9,7 +9,7 @@ export function PricingSection() {
   const { billingInterval, setBillingInterval, setPlan, coachWaitlist, setCoachWaitlist } = useApp()
 
   return (
-    <section id="pricing" className="bg-[#E5E7EB] py-24 font-sans lg:py-28">
+    <section id="pricing" className="scroll-mt-24 bg-[#E5E7EB] py-24 font-sans lg:py-28">
       <div className="mx-auto max-w-6xl px-4">
         <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-magenta">Pricing</p>

@@ -108,7 +108,7 @@ export function HomePage() {
       <SocialActivitySection />
       <HowItWorksSection />
 
-      <section className="bg-[#FAF1F6] py-24 lg:py-28">
+      <section id="rooms" className="scroll-mt-24 bg-[#FAF1F6] py-24 lg:py-28">
         <div className="mx-auto max-w-6xl px-4">
           <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
             <div>
@@ -142,7 +142,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="bg-white py-24 lg:py-28">
+      <section id="library" className="scroll-mt-24 bg-white py-24 lg:py-28">
         <div className="mx-auto max-w-6xl px-4">
         <div className="flex items-center gap-2 text-magenta">
           <Sparkles size={18} />
