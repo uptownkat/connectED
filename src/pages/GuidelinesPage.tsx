@@ -58,7 +58,10 @@ export function GuidelinesPage() {
           {RULES.map((rule) => {
             const Icon = rule.icon
             return (
-              <article key={rule.title} className="rounded-3xl bg-white p-6 shadow-sm">
+              <article
+                key={rule.title}
+                className="rounded-3xl border border-[#45397c]/20 bg-white p-6 shadow-[8px_6px_18px_rgba(69,57,124,0.13)]"
+              >
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F1EEF9] text-[#45397c]">
                   <Icon size={22} aria-hidden="true" />
                 </span>
