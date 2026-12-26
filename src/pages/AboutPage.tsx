@@ -1,4 +1,5 @@
 import { ArrowRight, Play } from 'lucide-react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 const PILLARS = [
@@ -39,6 +40,59 @@ const BENEFITS = [
   },
 ]
 
+function ExplainerVideo() {
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [started, setStarted] = useState(false)
+
+  async function startPlayback() {
+    const video = videoRef.current
+    if (!video) return
+    video.controls = true
+    try {
+      await video.play()
+      setStarted(true)
+    } catch {
+      video.controls = false
+    }
+  }
+
+  return (
+    <figure>
+      <div className="relative overflow-hidden rounded-2xl border border-[#D5DCE6] bg-white shadow-sm">
+        <video
+          ref={videoRef}
+          className="aspect-video w-full bg-white"
+          playsInline
+          preload="metadata"
+          poster={`${import.meta.env.BASE_URL}videos/connect-ed-explainer-poster.jpg`}
+          src={`${import.meta.env.BASE_URL}videos/connect-ed-explainer.mp4`}
+          controls={started}
+          onPlay={() => setStarted(true)}
+        >
+          Your browser does not support the explainer video.
+        </video>
+        {started ? null : (
+          <button
+            type="button"
+            aria-label="Play how connect-ED works"
+            className="absolute inset-0 flex items-center justify-center bg-white/10"
+            onClick={() => {
+              void startPlayback()
+            }}
+          >
+            <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-purple text-white shadow-md shadow-purple/25">
+              <Play size={26} className="ml-0.5 fill-current" aria-hidden="true" />
+            </span>
+          </button>
+        )}
+      </div>
+      <figcaption className="px-2 pb-1 pt-3 text-center text-sm font-semibold text-purple">
+        Watch how connect-ED works (1:24)
+      </figcaption>
+    </figure>
+  )
+}
+
 export function AboutPage() {
   return (
     <div>
@@ -68,22 +122,7 @@ export function AboutPage() {
               structured, purposeful sessions focused on fluency, collaboration, and cultural understanding.
             </p>
           </div>
-          <figure className="rounded-[1.75rem] border border-[#E6EEF6] bg-[#F5F8FC] p-3 shadow-lg shadow-purple/10">
-            <div className="relative aspect-video overflow-hidden rounded-2xl bg-[linear-gradient(145deg,#33015D_0%,#45397c_52%,#417FCF_100%)]">
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.18),transparent_42%)]"
-              />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-white/95 text-purple shadow-md">
-                  <Play size={26} className="ml-0.5 fill-current" aria-hidden="true" />
-                </span>
-              </div>
-            </div>
-            <figcaption className="px-2 pb-1 pt-3 text-center text-sm font-semibold text-purple">
-              Watch how connect-ED works
-            </figcaption>
-          </figure>
+          <ExplainerVideo />
         </div>
       </section>
 
@@ -96,10 +135,10 @@ export function AboutPage() {
             {PILLARS.map((pillar) => (
               <article
                 key={pillar.title}
-                className="flex h-full flex-col rounded-3xl border border-white/15 bg-white/10 p-6 shadow-lg shadow-black/10 backdrop-blur-sm"
+                className="flex h-full flex-col rounded-3xl border border-[#E6E1F0] bg-white p-6 shadow-sm shadow-black/10"
               >
-                <h3 className="font-display text-2xl text-white">{pillar.title}</h3>
-                <p className="mt-3 text-white/90">{pillar.body}</p>
+                <h3 className="font-display text-2xl text-purple">{pillar.title}</h3>
+                <p className="mt-3 text-ink/80">{pillar.body}</p>
               </article>
             ))}
           </div>
