@@ -103,7 +103,7 @@ export function HowItWorksSection() {
         <h2 className="mt-2 max-w-2xl font-display text-3xl text-purple sm:text-4xl">
           Three steps from first hello to real conversation
         </h2>
-        <div className="mt-10 grid gap-6 md:grid-cols-3 md:gap-10 lg:gap-12">
+        <div className="mt-8 grid gap-6 md:grid-cols-3 md:gap-10 lg:gap-12">
           {STEPS.map((item, index) => (
             <div key={item.title} className="relative">
               <article className="h-full rounded-3xl border border-white bg-white px-6 pb-7 pt-8 shadow-sm shadow-purple/5">

@@ -161,7 +161,7 @@ export function HomePage() {
             </article>
           ))}
         </div>
-        <Link to="/library" className="mt-6 inline-flex text-sm font-semibold text-magenta">
+        <Link to="/library" className="mt-6 flex w-fit text-sm font-semibold text-magenta">
           Browse the library →
         </Link>
         </div>
