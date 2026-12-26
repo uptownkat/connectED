@@ -70,7 +70,7 @@ export function OnboardingPage() {
       breakdown: result.breakdown,
       source: 'onboarding',
     })
-    navigate('/profile')
+    navigate('/')
   }
 
   return (

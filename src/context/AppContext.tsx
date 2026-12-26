@@ -36,7 +36,35 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const saveProfile = useCallback((profile: LearnerProfile) => {
-    setState((current) => ({ ...current, profile }))
+    setState((current) => ({
+      ...current,
+      profile,
+      signedIn: current.signedIn || profile.onboardingComplete,
+    }))
+  }, [])
+
+  const signIn = useCallback((displayName?: string) => {
+    setState((current) => {
+      const name = displayName?.trim() || current.profile?.displayName || 'Demo learner'
+      const profile: LearnerProfile = current.profile
+        ? { ...current.profile, displayName: name, updatedAt: new Date().toISOString() }
+        : {
+            displayName: name,
+            proficiency: 'High Beginner',
+            interests: ['Daily life'],
+            ageRange: '25-34',
+            country: 'Brazil',
+            timeZone: 'America/Sao_Paulo',
+            quizResult: null,
+            onboardingComplete: false,
+            updatedAt: new Date().toISOString(),
+          }
+      return { ...current, signedIn: true, profile }
+    })
+  }, [])
+
+  const signOut = useCallback(() => {
+    setState((current) => ({ ...current, signedIn: false }))
   }, [])
 
   const toggleRsvp = useCallback((roomId: string) => {
@@ -146,6 +174,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setPlan,
       setBillingInterval,
       saveProfile,
+      signIn,
+      signOut,
       toggleRsvp,
       isRsvped,
       weeklyCount,
@@ -161,6 +191,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setPlan,
       setBillingInterval,
       saveProfile,
+      signIn,
+      signOut,
       toggleRsvp,
       isRsvped,
       weeklyCount,

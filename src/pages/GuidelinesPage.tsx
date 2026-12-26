@@ -1,0 +1,100 @@
+import { Clock, Flag, Heart, Lock, MessageCircle, Mic } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import guidelinesGlobeVector from '../assets/guidelines-globe-vector.jpg'
+
+const RULES = [
+  {
+    title: 'Encourage every speaker',
+    body: 'Mistakes are how people learn. Never laugh at accents, speed, or grammar.',
+    icon: MessageCircle,
+  },
+  {
+    title: 'Give everyone time to talk',
+    body: 'Use the room guide so each person has equal time to speak.',
+    icon: Clock,
+  },
+  {
+    title: 'Be polite and respectful',
+    body: 'No harassment, hate speech, spam, or unwanted private messages.',
+    icon: Heart,
+  },
+  {
+    title: "Protect everyone's privacy",
+    body: "Never record a session without everyone's permission, and never share another member's personal details.",
+    icon: Lock,
+  },
+  {
+    title: 'Join ready to speak',
+    body: 'Check your microphone before joining, choose a quiet spot when possible, and leave early if your plans change.',
+    icon: Mic,
+  },
+  {
+    title: 'Report any problem',
+    body: 'If a conversation feels uncomfortable or someone breaks these rules, let us know right away so our team can review it quickly.',
+    icon: Flag,
+  },
+]
+
+export function GuidelinesPage() {
+  return (
+    <div>
+      <section className="bg-gradient-to-b from-[#ECE8FA] via-[#F4EEF8] to-[#FBF5F8] py-24 lg:py-32">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h1 className="font-display text-4xl leading-tight text-purple sm:text-5xl">Community Guidelines</h1>
+            <p className="mt-5 max-w-xl text-lg text-ink/80">
+              Clear rules that keep every connect-ED practice room safe, polite, and welcoming for learners from every
+              country.
+            </p>
+          </div>
+          <img
+            src={guidelinesGlobeVector}
+            alt="A globe with peer avatars and speech bubbles"
+            className="mx-auto w-full max-w-xl object-contain mix-blend-multiply"
+          />
+        </div>
+
+        <div className="mx-auto mt-16 grid max-w-6xl grid-cols-1 gap-7 px-4 md:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+          {RULES.map((rule) => {
+            const Icon = rule.icon
+            return (
+              <article
+                key={rule.title}
+                className="rounded-3xl border border-[#45397c]/20 bg-white p-6 shadow-[8px_6px_18px_rgba(69,57,124,0.13)]"
+              >
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F1EEF9] text-[#45397c]">
+                  <Icon size={22} aria-hidden="true" />
+                </span>
+                <h2 className="mt-5 font-display text-2xl text-purple">{rule.title}</h2>
+                <p className="mt-3 text-ink/80">{rule.body}</p>
+              </article>
+            )
+          })}
+        </div>
+      </section>
+
+      <section className="bg-[#E5E7EB] py-24 lg:py-28">
+        <div className="mx-auto max-w-3xl px-4 text-center">
+          <h2 className="font-display text-3xl text-[#2B0A4E] sm:text-4xl">Need to reach our team?</h2>
+          <p className="mt-4 text-lg text-slate-600">
+            Have a question about these guidelines or want to report a problem?
+          </p>
+          <div className="mt-8 inline-flex flex-wrap items-center justify-center gap-3 rounded-full bg-white p-2 shadow-md">
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 rounded-full bg-[#45397c] px-5 py-3 text-sm font-semibold text-white hover:bg-purple"
+            >
+              Contact us →
+            </Link>
+            <Link
+              to="/onboarding"
+              className="inline-flex items-center rounded-full px-5 py-3 text-sm font-semibold text-purple hover:bg-[#F5F8FC]"
+            >
+              Take the English quiz
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}

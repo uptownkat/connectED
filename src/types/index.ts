@@ -168,6 +168,7 @@ export interface ProgressStats {
 }
 
 export interface PersistedState {
+  signedIn: boolean
   profile: LearnerProfile | null
   plan: PlanId
   billingInterval: BillingInterval
@@ -187,6 +188,9 @@ export interface PricingTier {
   name: string
   priceLabel: string
   cadence?: string
+  annualPriceLabel?: string
+  annualCadence?: string
+  annualBilled?: string
   highlight?: boolean
   comingSoon?: boolean
   features: string[]

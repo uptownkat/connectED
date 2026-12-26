@@ -50,7 +50,6 @@ export function ProfilePage() {
       <h1 className="mt-2 font-display text-4xl text-purple">Your practice identity</h1>
       <p className="mt-3 text-ink/75">
         Current demo plan: <strong>{planLabel(plan)}</strong>
-        {plan === 'founding' ? ' · Early-adopter badge' : ''}
       </p>
 
       <div className="mt-6 rounded-3xl border border-lavender-deep bg-lavender p-5">
