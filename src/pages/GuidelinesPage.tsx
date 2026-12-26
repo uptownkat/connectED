@@ -1,4 +1,4 @@
-import { Clock, Heart, Lock, MessageCircle, Mic, Shield } from 'lucide-react'
+import { Clock, Flag, Heart, Lock, MessageCircle, Mic } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import guidelinesGlobeVector from '../assets/guidelines-globe-vector.jpg'
 
@@ -28,20 +28,17 @@ const RULES = [
     body: 'Check your microphone before joining, choose a quiet spot when possible, and leave early if your plans change.',
     icon: Mic,
   },
-]
-
-const CARD_SPANS = [
-  'md:col-span-2',
-  'md:col-span-2',
-  'md:col-span-2',
-  'md:col-span-2 md:col-start-2',
-  'md:col-span-2 md:col-start-4',
+  {
+    title: 'Report any problem',
+    body: 'If a conversation feels uncomfortable or someone breaks these rules, let us know right away so our team can review it quickly.',
+    icon: Flag,
+  },
 ]
 
 export function GuidelinesPage() {
   return (
     <div>
-      <section className="bg-gradient-to-br from-[#ECE8FA] via-[#F4EEF8] to-[#FBF1F5] py-24 lg:py-32">
+      <section className="bg-gradient-to-b from-[#ECE8FA] via-[#F4EEF8] to-[#FBF5F8] py-24 lg:py-32">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-2 lg:gap-16">
           <div>
             <h1 className="font-display text-4xl leading-tight text-purple sm:text-5xl">Community Guidelines</h1>
@@ -56,17 +53,12 @@ export function GuidelinesPage() {
             className="mx-auto w-full max-w-xl object-contain mix-blend-multiply"
           />
         </div>
-      </section>
 
-      <section className="bg-white py-24 lg:py-32">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-7 px-4 md:grid-cols-6">
-          {RULES.map((rule, index) => {
+        <div className="mx-auto mt-16 grid max-w-6xl grid-cols-1 gap-7 px-4 md:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+          {RULES.map((rule) => {
             const Icon = rule.icon
             return (
-              <article
-                key={rule.title}
-                className={`rounded-3xl border border-[#E6E1F0] bg-white p-6 shadow-sm ${CARD_SPANS[index]}`}
-              >
+              <article key={rule.title} className="rounded-3xl bg-white p-6 shadow-sm">
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F1EEF9] text-[#45397c]">
                   <Icon size={22} aria-hidden="true" />
                 </span>
@@ -78,46 +70,24 @@ export function GuidelinesPage() {
         </div>
       </section>
 
-      <section className="bg-[#F3F4F6] py-20 lg:py-24">
-        <article className="mx-auto max-w-3xl rounded-3xl bg-white px-6 py-10 text-center shadow-sm sm:px-10">
-          <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F1EEF9] text-[#45397c]">
-            <Shield size={26} aria-hidden="true" />
-          </span>
-          <h2 className="mt-5 font-display text-3xl text-purple">Need to report a problem?</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-ink/80">
-            If a conversation feels uncomfortable or someone breaks these rules, let us know. Email{' '}
-            <a href="mailto:contact@connect-ED.app" className="font-semibold text-purple hover:text-magenta">
-              contact@connect-ED.app
-            </a>{' '}
-            or use the Contact page. We review every report quickly.
-          </p>
-          <Link
-            to="/contact"
-            className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#45397c] px-5 py-3 text-sm font-semibold text-white hover:bg-purple"
-          >
-            Go to the Contact page →
-          </Link>
-        </article>
-      </section>
-
       <section className="bg-[#E5E7EB] py-24 lg:py-28">
         <div className="mx-auto max-w-3xl px-4 text-center">
-          <h2 className="font-display text-3xl text-[#2B0A4E] sm:text-4xl">Ready to join a practice room?</h2>
+          <h2 className="font-display text-3xl text-[#2B0A4E] sm:text-4xl">Need to reach our team?</h2>
           <p className="mt-4 text-lg text-slate-600">
-            Take the 2-minute English quiz and start practicing with respectful peers.
+            Have a question about these guidelines or want to report a problem?
           </p>
           <div className="mt-8 inline-flex flex-wrap items-center justify-center gap-3 rounded-full bg-white p-2 shadow-md">
             <Link
-              to="/onboarding"
+              to="/contact"
               className="inline-flex items-center gap-2 rounded-full bg-[#45397c] px-5 py-3 text-sm font-semibold text-white hover:bg-purple"
             >
-              Take the English quiz →
+              Contact us →
             </Link>
             <Link
-              to="/#pricing"
+              to="/onboarding"
               className="inline-flex items-center rounded-full px-5 py-3 text-sm font-semibold text-purple hover:bg-[#F5F8FC]"
             >
-              View pricing
+              Take the English quiz
             </Link>
           </div>
         </div>
