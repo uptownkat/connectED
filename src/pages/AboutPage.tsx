@@ -375,7 +375,7 @@ export function AboutPage() {
 
       <section className="bg-[#FDE047] py-24 lg:py-32">
         <div className="mx-auto max-w-3xl px-4 text-center">
-          <h2 className="font-display text-3xl text-[#2B0A4E] sm:text-4xl">Ready to feel comfortably conversational?</h2>
+          <h2 className="font-display text-3xl text-[#2B0A4E] sm:text-4xl">Ready to jump into a real conversation?</h2>
           <p className="mt-4 text-lg text-ink/80">
             Start free with the 2-minute proficiency quiz—no credit card required.
           </p>

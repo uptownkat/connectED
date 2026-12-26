@@ -91,7 +91,7 @@ describe('app routes', () => {
     expect(screen.getByText(/what’s a street food from your city everyone should try/i)).toBeInTheDocument()
     expect(screen.getByText(/idiom to try: “hit the spot”/i)).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /compatible speaking partners/i })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: /ready to feel comfortably conversational/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /ready to jump into a real conversation/i })).toBeInTheDocument()
     expect(screen.getByText(/free tier included · cancel anytime · live peer rooms every day/i)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /take the proficiency quiz/i })).toHaveAttribute('href', '/onboarding')
     expect(screen.getByRole('link', { name: /view pricing/i })).toHaveAttribute('href', '/#pricing')
