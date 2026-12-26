@@ -1,8 +1,8 @@
 import { ArrowRight, Play } from 'lucide-react'
 import { useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import aboutBenefitsCall from '../assets/about-benefits-call.jpg'
-import aboutHeroGlobal from '../assets/about-hero-global.jpg'
+import aboutBenefitsVector from '../assets/about-benefits-vector.jpg'
+import aboutHeroVector from '../assets/about-hero-vector.jpg'
 
 const CITIES = ['Seoul', 'São Paulo', 'Madrid', 'Tokyo', 'Warsaw', 'Mexico City']
 
@@ -26,6 +26,25 @@ const PILLARS = [
     title: 'Network of Conversation Partners',
     body: 'Smart matching across time zones, interests, and proficiency levels so you build real friendships.',
     icon: <NetworkIcon />,
+  },
+]
+
+const STATS = [
+  {
+    value: '75%',
+    body: 'of the world’s 1.5 billion English speakers learned it as a second language',
+  },
+  {
+    value: '80%',
+    body: 'of countries rank real-time speaking or listening as their weakest English skill',
+  },
+  {
+    value: '57 pts',
+    body: 'average gap by which global speaking scores trail reading scores',
+  },
+  {
+    value: '72%',
+    body: 'of global professionals say stronger English would make their job easier',
   },
 ]
 
@@ -54,7 +73,7 @@ const BENEFITS = [
 
 function IconFrame({ children }: { children: ReactNode }) {
   return (
-    <svg viewBox="0 0 52 52" className="h-[42px] w-[42px]" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 52 52" className="h-[46px] w-[46px]" fill="none" aria-hidden="true">
       {children}
     </svg>
   )
@@ -63,12 +82,12 @@ function IconFrame({ children }: { children: ReactNode }) {
 function PeerPracticeIcon() {
   return (
     <IconFrame>
-      <rect x="8" y="12" width="24" height="18" rx="3" stroke="#417FCF" strokeWidth="1.6" />
-      <circle cx="16" cy="21" r="3.2" stroke="#417FCF" strokeWidth="1.6" />
-      <path d="M21.5 24.5c.7-1.6 1.8-2.4 3.2-2.4" stroke="#417FCF" strokeWidth="1.6" strokeLinecap="round" />
-      <rect x="20" y="20" width="24" height="18" rx="3" stroke="#33015D" strokeWidth="1.6" />
-      <circle cx="28.5" cy="29" r="3.2" stroke="#33015D" strokeWidth="1.6" />
-      <path d="M34 32.4c.8-1.7 2-2.5 3.5-2.5s2.7.8 3.5 2.5" stroke="#33015D" strokeWidth="1.6" strokeLinecap="round" />
+      <rect x="8" y="12" width="24" height="18" rx="3" stroke="#417FCF" strokeWidth="2" />
+      <circle cx="16" cy="21" r="3.2" stroke="#417FCF" strokeWidth="2" />
+      <path d="M21.5 24.5c.7-1.6 1.8-2.4 3.2-2.4" stroke="#417FCF" strokeWidth="2" strokeLinecap="round" />
+      <rect x="20" y="20" width="24" height="18" rx="3" stroke="#33015D" strokeWidth="2" />
+      <circle cx="28.5" cy="29" r="3.2" stroke="#33015D" strokeWidth="2" />
+      <path d="M34 32.4c.8-1.7 2-2.5 3.5-2.5s2.7.8 3.5 2.5" stroke="#33015D" strokeWidth="2" strokeLinecap="round" />
     </IconFrame>
   )
 }
@@ -76,10 +95,10 @@ function PeerPracticeIcon() {
 function GuidesIcon() {
   return (
     <IconFrame>
-      <rect x="13" y="8" width="26" height="36" rx="3" stroke="#33015D" strokeWidth="1.6" />
-      <path d="M20 8.5h12v4H20z" stroke="#33015D" strokeWidth="1.6" strokeLinejoin="round" />
-      <path d="M19 20h14M19 26h14M19 32h9" stroke="#417FCF" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M19 38.5 21.2 40.6 25.5 36" stroke="#33015D" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="13" y="8" width="26" height="36" rx="3" stroke="#33015D" strokeWidth="2" />
+      <path d="M20 8.5h12v4H20z" stroke="#33015D" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M19 20h14M19 26h14M19 32h9" stroke="#417FCF" strokeWidth="2" strokeLinecap="round" />
+      <path d="M19 38.5 21.2 40.6 25.5 36" stroke="#33015D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </IconFrame>
   )
 }
@@ -87,10 +106,10 @@ function GuidesIcon() {
 function ExercisesIcon() {
   return (
     <IconFrame>
-      <path d="M12 14h16a3 3 0 0 1 3 3v24H15a3 3 0 0 1-3-3V14Z" stroke="#33015D" strokeWidth="1.6" strokeLinejoin="round" />
-      <path d="M31 17h9a3 3 0 0 1 3 3v21H31" stroke="#417FCF" strokeWidth="1.6" strokeLinejoin="round" />
-      <path d="M18 22h8M18 27h8" stroke="#417FCF" strokeWidth="1.6" strokeLinecap="round" />
-      <circle cx="36.5" cy="33.5" r="6" stroke="#33015D" strokeWidth="1.6" />
+      <path d="M12 14h16a3 3 0 0 1 3 3v24H15a3 3 0 0 1-3-3V14Z" stroke="#33015D" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M31 17h9a3 3 0 0 1 3 3v21H31" stroke="#417FCF" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M18 22h8M18 27h8" stroke="#417FCF" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="36.5" cy="33.5" r="6" stroke="#33015D" strokeWidth="2" />
       <path d="M35 31.2v4.6l3.6-2.3-3.6-2.3Z" fill="#417FCF" />
     </IconFrame>
   )
@@ -99,19 +118,19 @@ function ExercisesIcon() {
 function NetworkIcon() {
   return (
     <IconFrame>
-      <circle cx="26" cy="26" r="11" stroke="#33015D" strokeWidth="1.6" />
+      <circle cx="26" cy="26" r="11" stroke="#33015D" strokeWidth="2" />
       <path
         d="M15.5 26h21M26 15.2c3.2 3.2 4.8 6.8 4.8 10.8S29.2 33.6 26 36.8C22.8 33.6 21.2 30 21.2 26S22.8 18.4 26 15.2Z"
         stroke="#417FCF"
-        strokeWidth="1.6"
+        strokeWidth="2"
       />
-      <circle cx="10" cy="16" r="3.1" stroke="#33015D" strokeWidth="1.6" />
-      <path d="M6.4 22.2c.8-1.8 2.1-2.7 3.6-2.7s2.8.9 3.6 2.7" stroke="#33015D" strokeWidth="1.6" strokeLinecap="round" />
-      <circle cx="42" cy="16" r="3.1" stroke="#33015D" strokeWidth="1.6" />
-      <path d="M38.4 22.2c.8-1.8 2.1-2.7 3.6-2.7s2.8.9 3.6 2.7" stroke="#33015D" strokeWidth="1.6" strokeLinecap="round" />
-      <circle cx="26" cy="43.5" r="3.1" stroke="#33015D" strokeWidth="1.6" />
-      <path d="M22.4 49.4c.8-1.7 2.1-2.6 3.6-2.6s2.8.9 3.6 2.6" stroke="#33015D" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M13.2 18.6 18.4 22M38.8 18.6 33.6 22M26 37.2v3.2" stroke="#417FCF" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="10" cy="16" r="3.1" stroke="#33015D" strokeWidth="2" />
+      <path d="M6.4 22.2c.8-1.8 2.1-2.7 3.6-2.7s2.8.9 3.6 2.7" stroke="#33015D" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="42" cy="16" r="3.1" stroke="#33015D" strokeWidth="2" />
+      <path d="M38.4 22.2c.8-1.8 2.1-2.7 3.6-2.7s2.8.9 3.6 2.7" stroke="#33015D" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="26" cy="43.5" r="3.1" stroke="#33015D" strokeWidth="2" />
+      <path d="M22.4 49.4c.8-1.7 2.1-2.6 3.6-2.6s2.8.9 3.6 2.6" stroke="#33015D" strokeWidth="2" strokeLinecap="round" />
+      <path d="M13.2 18.6 18.4 22M38.8 18.6 33.6 22M26 37.2v3.2" stroke="#417FCF" strokeWidth="2" strokeLinecap="round" />
     </IconFrame>
   )
 }
@@ -228,8 +247,8 @@ function ExplainerVideo() {
 export function AboutPage() {
   return (
     <div>
-      <section className="bg-[linear-gradient(180deg,#E6EEF6_0%,#F5F8FC_100%)] py-24 lg:py-28">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+      <section className="bg-[#EEF3F8] py-28 lg:py-36">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-magenta">About connect-ED</p>
             <h1 className="mt-3 font-display text-4xl leading-tight text-purple sm:text-5xl">
@@ -243,7 +262,7 @@ export function AboutPage() {
               {CITIES.map((city) => (
                 <li
                   key={city}
-                  className="rounded-full border border-white/80 bg-white/70 px-3 py-1.5 text-sm font-medium text-purple shadow-sm"
+                  className="rounded-full border border-white/80 bg-white/70 px-3 py-1.5 text-sm font-medium text-purple"
                 >
                   {city}
                 </li>
@@ -251,15 +270,16 @@ export function AboutPage() {
             </ul>
           </div>
           <img
-            src={aboutHeroGlobal}
-            alt="A learner smiling during a four-person video conversation on a laptop"
-            className="aspect-[4/3] w-full rounded-3xl object-cover shadow-lg shadow-purple/10"
+            src={aboutHeroVector}
+            alt="Two learners waving to each other from laptops during a video conversation"
+            className="w-full rounded-3xl object-cover"
           />
         </div>
       </section>
 
-      <section className="bg-white py-24 lg:py-28">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+      <section className="bg-white py-28 lg:py-40">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+          <ExplainerVideo />
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-magenta">Our approach</p>
             <h2 className="mt-2 font-display text-3xl text-purple sm:text-4xl">
@@ -271,16 +291,15 @@ export function AboutPage() {
               structured, purposeful sessions focused on fluency, collaboration, and cultural understanding.
             </p>
           </div>
-          <ExplainerVideo />
         </div>
       </section>
 
-      <section className="bg-[#45397c] py-24 lg:py-28">
+      <section className="bg-[#45397c] py-28 lg:py-36">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="max-w-2xl font-display text-3xl text-white sm:text-4xl">
+          <h2 className="mx-auto max-w-3xl text-center font-display text-3xl text-white sm:text-4xl">
             Everything you need to speak with confidence
           </h2>
-          <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {PILLARS.map((pillar) => (
               <article
                 key={pillar.title}
@@ -297,24 +316,30 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-[#FAF1F6] py-24 lg:py-28">
-        <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
-          <div>
-            <img
-              src={aboutBenefitsCall}
-              alt="A learner smiling while taking notes during an online conversation"
-              className="aspect-[4/3] w-full rounded-3xl object-cover shadow-md"
-            />
-            <article className="mt-5 rounded-3xl bg-white p-5 shadow-sm">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-magenta">Sample in-call guide</p>
-              <p className="mt-3 font-display text-xl text-purple">
-                What’s a street food from your city everyone should try?
-              </p>
-              <p className="mt-4 inline-flex rounded-full bg-[#F4F2FA] px-3 py-1.5 text-sm font-semibold text-purple">
-                Idiom to try: “hit the spot”
-              </p>
-            </article>
+      <section className="bg-[#EBF4F6] py-28 lg:py-36">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="max-w-3xl font-display text-3xl text-purple sm:text-4xl">
+            The numbers behind the speaking gap
+          </h2>
+          <p className="mt-4 max-w-2xl text-lg text-ink/75">
+            Millions of people can read English—real-time conversation is where learners need human practice.
+          </p>
+          <div className="mt-12 grid grid-cols-1 gap-x-16 gap-y-12 md:grid-cols-2">
+            {STATS.map((stat) => (
+              <article key={stat.value} className="flex items-start gap-6 border-t border-purple/20 pt-6">
+                <p className="shrink-0 text-4xl font-bold text-purple lg:text-5xl">{stat.value}</p>
+                <p className="pt-1 text-ink/80">{stat.body}</p>
+              </article>
+            ))}
           </div>
+          <p className="mt-10 text-sm text-ink/55">
+            Sources: Ethnologue (2026), EF English Proficiency Index (2026), Pearson Global Impact of English.
+          </p>
+        </div>
+      </section>
+
+      <section className="bg-[#FAF1F6] py-28 lg:py-36">
+        <div className="mx-auto grid max-w-6xl items-start gap-12 px-4 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div>
             <h2 className="font-display text-3xl text-purple sm:text-4xl">Built for real-world confidence</h2>
             <div className="mt-8 grid gap-4">
@@ -329,26 +354,48 @@ export function AboutPage() {
               ))}
             </div>
           </div>
+          <div>
+            <img
+              src={aboutBenefitsVector}
+              alt="A learner smiling at a laptop surrounded by conversation and language icons"
+              className="w-full rounded-3xl object-cover"
+            />
+            <article className="mt-5 rounded-3xl bg-white p-5 shadow-sm">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-magenta">Sample in-call guide</p>
+              <p className="mt-3 font-display text-xl text-purple">
+                What’s a street food from your city everyone should try?
+              </p>
+              <p className="mt-4 inline-flex rounded-full bg-[#F4F2FA] px-3 py-1.5 text-sm font-semibold text-purple">
+                Idiom to try: “hit the spot”
+              </p>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section className="bg-white py-24 lg:py-28">
+      <section className="bg-[#FDE047] py-24 lg:py-32">
         <div className="mx-auto max-w-3xl px-4 text-center">
-          <h2 className="font-display text-3xl text-purple sm:text-4xl">Ready to find your conversation level?</h2>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <h2 className="font-display text-3xl text-[#2B0A4E] sm:text-4xl">Ready to feel comfortably conversational?</h2>
+          <p className="mt-4 text-lg text-ink/80">
+            Start free with the 2-minute proficiency quiz—no credit card required.
+          </p>
+          <div className="mt-8 inline-flex flex-wrap items-center justify-center gap-3 rounded-full bg-white p-2 shadow-md">
             <Link
               to="/onboarding"
-              className="inline-flex items-center gap-2 rounded-full bg-magenta px-5 py-3 text-sm font-semibold text-white hover:bg-purple"
+              className="inline-flex items-center gap-2 rounded-full bg-purple px-5 py-3 text-sm font-semibold text-white hover:bg-magenta"
             >
               Take the proficiency quiz <ArrowRight size={16} />
             </Link>
             <Link
               to="/#pricing"
-              className="inline-flex items-center gap-2 rounded-full border border-purple px-5 py-3 text-sm font-semibold text-purple hover:bg-[#F5F8FC]"
+              className="inline-flex items-center rounded-full px-5 py-3 text-sm font-semibold text-purple hover:bg-[#F5F8FC]"
             >
               View pricing
             </Link>
           </div>
+          <p className="mt-5 text-sm font-medium text-[#2B0A4E]/80">
+            Free tier included · Cancel anytime · Live peer rooms every day
+          </p>
         </div>
       </section>
     </div>
