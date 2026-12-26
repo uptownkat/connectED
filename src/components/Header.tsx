@@ -30,7 +30,11 @@ export function Header() {
 
   useEffect(() => {
     if (!location.hash) {
-      window.scrollTo?.({ top: 0, left: 0 })
+      const root = document.documentElement
+      const previous = root.style.scrollBehavior
+      root.style.scrollBehavior = 'auto'
+      window.scrollTo(0, 0)
+      root.style.scrollBehavior = previous
       return
     }
     const target = document.getElementById(location.hash.slice(1))
