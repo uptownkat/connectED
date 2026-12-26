@@ -1,8 +1,11 @@
-import { ArrowRight, HeartHandshake, MessageCircle, Sparkles, Users } from 'lucide-react'
+import { ArrowRight, Sparkles } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { ChomskyQuote } from '../components/ChomskyQuote'
+import { HowItWorksSection } from '../components/HowItWorksSection'
 import { PricingSection } from '../components/PricingSection'
 import { SignInDialog } from '../components/SignInDialog'
+import { SocialActivitySection } from '../components/SocialActivitySection'
 import { TodaysRoomsPanel } from '../components/TodaysRoomsPanel'
 import { LIBRARY_LESSONS } from '../data/library'
 import { getRoomsForDate } from '../data/rooms'
@@ -99,37 +102,8 @@ export function HomePage() {
         </section>
       )}
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-magenta">Why connect-ED, not an AI app?</p>
-        <h2 className="mt-2 max-w-3xl font-display text-3xl text-purple sm:text-4xl">
-          Fluency grows in real conversation, with real people.
-        </h2>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {[
-            {
-              icon: Users,
-              title: 'Human cultural exchange',
-              body: 'Practice with peers from other countries. Hear how people actually greet, joke, and explain daily life.',
-            },
-            {
-              icon: MessageCircle,
-              title: 'Real humor and timing',
-              body: 'AI can correct a sentence. A person can laugh, pause, and help you find the natural next line.',
-            },
-            {
-              icon: HeartHandshake,
-              title: 'Peer connection',
-              body: 'Low-pressure rooms and matching help you build a small network of people who want to speak, too.',
-            },
-          ].map((item) => (
-            <article key={item.title} className="rounded-3xl border border-lavender-deep bg-warm p-6">
-              <item.icon className="text-magenta" />
-              <h3 className="mt-4 font-display text-2xl text-purple">{item.title}</h3>
-              <p className="mt-2 text-ink/75">{item.body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <SocialActivitySection />
+      <HowItWorksSection />
 
       <section className="bg-lavender/60 py-16">
         <div className="mx-auto max-w-6xl px-4">
@@ -181,6 +155,7 @@ export function HomePage() {
       </section>
 
       <PricingSection />
+      <ChomskyQuote />
       <SignInDialog open={signInOpen} onClose={() => setSignInOpen(false)} />
     </div>
   )
