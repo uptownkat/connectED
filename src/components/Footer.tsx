@@ -4,6 +4,7 @@ import { Wordmark } from './Wordmark'
 
 const FOOTER_LINKS = [
   { label: 'Home', to: '/' },
+  { label: 'About', to: '/about' },
   { label: 'Rooms', to: '/rooms' },
   { label: 'Library', to: '/library' },
   { label: 'Terms', href: '/#terms' },

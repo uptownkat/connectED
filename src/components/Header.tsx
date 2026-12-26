@@ -17,8 +17,8 @@ const APP_LINKS = [
 const MARKETING_LINKS = [
   { to: '/#how-it-works', label: 'How It Works' },
   { to: '/#rooms', label: 'Rooms' },
-  { to: '/#library', label: 'Library' },
   { to: '/#pricing', label: 'Pricing' },
+  { to: '/about', label: 'About' },
 ]
 
 export function Header() {
@@ -50,11 +50,23 @@ export function Header() {
                   {link.label}
                 </NavLink>
               ))
-            : MARKETING_LINKS.map((link) => (
-                <a key={link.to} href={link.to} className="text-sm font-medium text-ink/70 hover:text-purple">
-                  {link.label}
-                </a>
-              ))}
+            : MARKETING_LINKS.map((link) =>
+                link.to === '/about' ? (
+                  <NavLink
+                    key={link.to}
+                    to={link.to}
+                    className={({ isActive }) =>
+                      `text-sm font-medium ${isActive ? 'text-magenta' : 'text-ink/70 hover:text-purple'}`
+                    }
+                  >
+                    {link.label}
+                  </NavLink>
+                ) : (
+                  <Link key={link.to} to={link.to} className="text-sm font-medium text-ink/70 hover:text-purple">
+                    {link.label}
+                  </Link>
+                ),
+              )}
         </nav>
         <div className="hidden items-center gap-3 md:flex">
           {signedIn ? (
@@ -113,14 +125,14 @@ export function Header() {
                   </NavLink>
                 ))
               : MARKETING_LINKS.map((link) => (
-                  <a
+                  <Link
                     key={link.to}
-                    href={link.to}
+                    to={link.to}
                     onClick={() => setOpen(false)}
                     className="text-sm font-medium text-purple"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 ))}
             {signedIn ? (
               <>

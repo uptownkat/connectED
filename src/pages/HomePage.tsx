@@ -117,9 +117,15 @@ export function HomePage() {
               <p className="mt-3 max-w-xl text-ink/75">
                 Join a scheduled conversation with peers, then keep the same topic going with the people you meet.
               </p>
-              <Link to="/rooms" className="mt-5 inline-flex text-sm font-semibold text-magenta">
-                Open rooms dashboard
-              </Link>
+              {signedIn ? (
+                <Link to="/rooms" className="mt-5 inline-flex text-sm font-semibold text-magenta">
+                  Open rooms dashboard
+                </Link>
+              ) : (
+                <Link to="/onboarding" className="mt-5 inline-flex text-sm font-semibold text-magenta">
+                  Start free to join a room →
+                </Link>
+              )}
             </div>
             <img
               src={dropInCall}
@@ -161,9 +167,15 @@ export function HomePage() {
             </article>
           ))}
         </div>
-        <Link to="/library" className="mt-6 flex w-fit text-sm font-semibold text-magenta">
-          Browse the library →
-        </Link>
+        {signedIn ? (
+          <Link to="/library" className="mt-6 flex w-fit text-sm font-semibold text-magenta">
+            Browse the library →
+          </Link>
+        ) : (
+          <Link to="/onboarding" className="mt-6 flex w-fit text-sm font-semibold text-magenta">
+            Start free to preview the library →
+          </Link>
+        )}
         </div>
       </section>
 

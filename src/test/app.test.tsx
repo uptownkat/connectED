@@ -15,6 +15,12 @@ function renderAt(path: string) {
   )
 }
 
+async function signInDemo(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(screen.getAllByRole('button', { name: /^sign in$/i })[0])
+  const dialog = screen.getByRole('dialog')
+  await user.click(within(dialog).getByRole('button', { name: /^sign in$/i }))
+}
+
 describe('app routes', () => {
   it('renders the landing page with brand, quiz CTA, and pricing tiers', () => {
     renderAt('/')
@@ -24,7 +30,16 @@ describe('app routes', () => {
     expect(screen.getAllByRole('link', { name: /connect-ED home/i }).length).toBeGreaterThan(0)
     expect(screen.getByRole('link', { name: /take the proficiency quiz/i })).toBeInTheDocument()
     expect(screen.getByRole('navigation', { name: /marketing/i })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /^how it works$/i })).toHaveAttribute('href', '/#how-it-works')
+    const marketingNav = screen.getByRole('navigation', { name: /marketing/i })
+    expect(within(marketingNav).getByRole('link', { name: /^how it works$/i })).toHaveAttribute('href', '/#how-it-works')
+    expect(within(marketingNav).getByRole('link', { name: /^rooms$/i })).toHaveAttribute('href', '/#rooms')
+    expect(within(marketingNav).getByRole('link', { name: /^pricing$/i })).toHaveAttribute('href', '/#pricing')
+    expect(within(marketingNav).getByRole('link', { name: /^about$/i })).toHaveAttribute('href', '/about')
+    expect(within(marketingNav).queryByRole('link', { name: /^library$/i })).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /start free to join a room/i })).toHaveAttribute('href', '/onboarding')
+    expect(screen.getByRole('link', { name: /start free to preview the library/i })).toHaveAttribute('href', '/onboarding')
+    expect(screen.queryByRole('link', { name: /open rooms dashboard/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /browse the library/i })).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /^progress$/i })).not.toBeInTheDocument()
     expect(screen.getByRole('img', { name: /learner smiling while practicing english/i })).toBeInTheDocument()
     expect(screen.queryByText(/today’s rooms/i)).not.toBeInTheDocument()
@@ -34,6 +49,10 @@ describe('app routes', () => {
     expect(screen.getByRole('heading', { name: /quick assessment & profile/i })).toBeInTheDocument()
     expect(screen.getByText(/a language is not just words/i)).toBeInTheDocument()
     expect(screen.getByText(/copyright © 2026 connect-ed/i)).toBeInTheDocument()
+    expect(within(screen.getByRole('navigation', { name: /footer/i })).getByRole('link', { name: /^about$/i })).toHaveAttribute(
+      'href',
+      '/about',
+    )
     expect(screen.getByRole('heading', { name: 'Basic' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Premium' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'VIP' })).toBeInTheDocument()
@@ -45,6 +64,21 @@ describe('app routes', () => {
     expect(screen.queryByText(/^forever$/i)).not.toBeInTheDocument()
   })
 
+  it('renders the about branding page', () => {
+    renderAt('/about')
+    expect(screen.getByRole('heading', { name: /a structured and balanced path to fluency/i })).toBeInTheDocument()
+    expect(screen.getByText(/integrating both passive and active practice approaches/i)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /transforming language learning to a new level/i })).toBeInTheDocument()
+    expect(screen.getByText(/watch how connect-ed works/i)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /everything you need to speak with confidence/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /peer-to-peer practice/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /built for real-world confidence/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /compatible speaking partners/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /ready to find your conversation level/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /take the proficiency quiz/i })).toHaveAttribute('href', '/onboarding')
+    expect(screen.getByRole('link', { name: /view pricing/i })).toHaveAttribute('href', '/#pricing')
+  })
+
   it('shows today’s rooms on home after demo sign-in', async () => {
     const user = userEvent.setup()
     renderAt('/')
@@ -54,14 +88,26 @@ describe('app routes', () => {
     await user.click(within(dialog).getByRole('button', { name: /^sign in$/i }))
     expect(screen.getByRole('heading', { name: /amina, today’s rooms are ready/i })).toBeInTheDocument()
     expect(screen.getByText('Today’s rooms')).toBeInTheDocument()
+    expect(screen.getAllByRole('link', { name: /open rooms dashboard/i }).every((link) => link.getAttribute('href') === '/rooms')).toBe(true)
+    expect(screen.getByRole('link', { name: /browse the library/i })).toHaveAttribute('href', '/library')
   })
 
-  it('opens onboarding, rooms, library, progress, and profile routes', () => {
+  it('opens onboarding and keeps member routes behind the sign-up wall', () => {
     const { unmount } = renderAt('/onboarding')
     expect(screen.getByRole('heading', { name: /find your conversation level/i })).toBeInTheDocument()
     unmount()
 
     renderAt('/rooms')
+    expect(screen.getByRole('heading', { name: /sign in to continue your practice/i })).toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: /^sign in$/i }).length).toBeGreaterThan(0)
+    expect(screen.getByRole('link', { name: /take the proficiency quiz/i })).toHaveAttribute('href', '/onboarding')
+    expect(screen.queryByRole('heading', { name: /drop-in rooms and smart matching/i })).not.toBeInTheDocument()
+  })
+
+  it('lets a signed-out visitor open member pages after signing in from the wall', async () => {
+    const user = userEvent.setup()
+    renderAt('/rooms')
+    await signInDemo(user)
     expect(screen.getByRole('heading', { name: /drop-in rooms and smart matching/i })).toBeInTheDocument()
     expect(screen.getByText(/0 \/ 1 room used this month/i)).toBeInTheDocument()
   })
@@ -76,13 +122,10 @@ describe('app routes', () => {
   it('gates matching on the free plan and unlocks it after switching plans', async () => {
     const user = userEvent.setup()
     renderAt('/rooms')
+    await signInDemo(user)
     await user.click(screen.getByRole('button', { name: /1-on-1 smart matching/i }))
     expect(screen.getByText(/1-on-1 matching is part of premium/i)).toBeInTheDocument()
 
-    await user.click(screen.getAllByRole('button', { name: /^sign in$/i })[0])
-    await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: /^sign in$/i }))
-    await user.click(within(screen.getByRole('banner')).getByRole('link', { name: /^rooms$/i }))
-    await user.click(screen.getByRole('button', { name: /1-on-1 smart matching/i }))
     await user.selectOptions(screen.getAllByLabelText(/demo plan switcher/i)[0], 'paid')
     expect(screen.getByText(/hana suzuki/i)).toBeInTheDocument()
   })
@@ -90,6 +133,8 @@ describe('app routes', () => {
   it('opens a free library preview and keeps paid lessons locked', async () => {
     const user = userEvent.setup()
     renderAt('/library')
+    expect(screen.getByRole('heading', { name: /sign in to continue your practice/i })).toBeInTheDocument()
+    await signInDemo(user)
     expect(screen.getByRole('heading', { name: /idioms, slang, and colloquialisms/i })).toBeInTheDocument()
     const openButtons = screen.getAllByRole('button', { name: /open lesson/i })
     await user.click(openButtons[0])
@@ -98,9 +143,12 @@ describe('app routes', () => {
     expect(screen.getAllByRole('button', { name: /locked on free/i }).length).toBeGreaterThan(0)
   })
 
-  it('shows the in-call guide for a scheduled room', () => {
+  it('shows the in-call guide for a scheduled room', async () => {
+    const user = userEvent.setup()
     const room = getRoomsForDate()[0]
     renderAt(`/guide/${room.id}`)
+    expect(screen.getByRole('heading', { name: /sign in to continue your practice/i })).toBeInTheDocument()
+    await signInDemo(user)
     expect(screen.getByRole('heading', { name: room.title })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /^start$/i })).toBeInTheDocument()
     expect(screen.getAllByText(/warm-up icebreakers/i).length).toBeGreaterThan(0)
@@ -109,6 +157,7 @@ describe('app routes', () => {
   it('shows a notice when the free weekly room limit is reached', async () => {
     const user = userEvent.setup()
     renderAt('/rooms')
+    await signInDemo(user)
     const rsvpButtons = screen.getAllByRole('button', { name: /^rsvp$/i })
     await user.click(rsvpButtons[0])
     await user.click(screen.getAllByRole('button', { name: /^rsvp$/i })[0])
@@ -118,19 +167,26 @@ describe('app routes', () => {
   it('shows an empty state when library search has no matches', async () => {
     const user = userEvent.setup()
     renderAt('/library')
+    await signInDemo(user)
     await user.type(screen.getByLabelText(/search library/i), 'zzzz')
     expect(screen.getByText(/no lessons match this search/i)).toBeInTheDocument()
   })
 
-  it('shows the progress tracker and gates the paid check-in', () => {
+  it('shows the progress tracker and gates the paid check-in', async () => {
+    const user = userEvent.setup()
     renderAt('/progress')
+    expect(screen.getByRole('heading', { name: /sign in to continue your practice/i })).toBeInTheDocument()
+    await signInDemo(user)
     expect(screen.getByRole('heading', { name: /see your speaking practice add up/i })).toBeInTheDocument()
     expect(screen.getByRole('img', { name: /score trend chart/i })).toBeInTheDocument()
     expect(screen.getByText(/periodic progress quizzes are a paid feature/i)).toBeInTheDocument()
   })
 
-  it('renders the profile editor and demo plan switcher', () => {
+  it('renders the profile editor and demo plan switcher', async () => {
+    const user = userEvent.setup()
     renderAt('/profile')
+    expect(screen.getByRole('heading', { name: /sign in to continue your practice/i })).toBeInTheDocument()
+    await signInDemo(user)
     expect(screen.getByRole('heading', { name: /your practice identity/i })).toBeInTheDocument()
     expect(screen.getAllByLabelText(/demo plan switcher/i).length).toBeGreaterThan(0)
   })

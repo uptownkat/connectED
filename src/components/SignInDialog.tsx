@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useApp } from '../context/app-context'
 
 export function SignInDialog({
@@ -10,7 +9,6 @@ export function SignInDialog({
   onClose: () => void
 }) {
   const { profile, signIn } = useApp()
-  const navigate = useNavigate()
   const [displayName, setDisplayName] = useState(profile?.displayName ?? '')
 
   if (!open) return null
@@ -19,7 +17,6 @@ export function SignInDialog({
     event.preventDefault()
     signIn(displayName)
     onClose()
-    navigate('/')
   }
 
   return (
