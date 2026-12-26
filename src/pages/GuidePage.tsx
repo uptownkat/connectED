@@ -114,7 +114,7 @@ export function GuidePage() {
 
       {!canUseFullTalkingPoints(plan) ? (
         <p className="mt-4 rounded-2xl bg-warm px-4 py-3 text-sm text-ink/75">
-          Free plan includes basic talking points: Warm-Up and Main Topic. Founding Member and Paid unlock Cultural
+          Free plan includes basic talking points: Warm-Up and Main Topic. Basic and Premium unlock Cultural
           Exchange and the Idiom Challenge.
         </p>
       ) : null}

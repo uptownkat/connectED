@@ -3,8 +3,8 @@ import type { PlanId } from '../types'
 
 const OPTIONS: { id: PlanId; label: string }[] = [
   { id: 'free', label: 'Free' },
-  { id: 'founding', label: 'Founding Member' },
-  { id: 'paid', label: 'Paid' },
+  { id: 'founding', label: 'Basic' },
+  { id: 'paid', label: 'Premium' },
 ]
 
 export function PlanSwitcher({ compact = false }: { compact?: boolean }) {

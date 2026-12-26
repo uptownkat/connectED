@@ -186,7 +186,7 @@ export function RoomsPage() {
         <section className="mt-8">
           {!canAccessMatching(app.plan) ? (
             <UpgradePrompt
-              title="1-on-1 matching is part of Founding Member and Paid"
+              title="1-on-1 matching is part of Premium"
               body="Free learners can still join scheduled drop-in rooms. Upgrade in the demo switcher to preview peer matches, reasons, and session requests."
             />
           ) : (

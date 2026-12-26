@@ -13,7 +13,10 @@ describe('plan gating', () => {
     expect(weeklyRoomLimit('free')).toBe(2)
     expect(weeklyRoomLimit('paid')).toBeNull()
     expect(canAccessMatching('free')).toBe(false)
-    expect(canTakeProgressQuiz('founding')).toBe(true)
+    expect(canAccessMatching('founding')).toBe(false)
+    expect(canAccessMatching('paid')).toBe(true)
+    expect(canTakeProgressQuiz('founding')).toBe(false)
+    expect(canTakeProgressQuiz('paid')).toBe(true)
   })
 })
 

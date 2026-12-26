@@ -78,7 +78,7 @@ export function ProgressPage() {
         {!canTakeProgressQuiz(plan) ? (
           <UpgradePrompt
             title="Periodic progress quizzes are a paid feature"
-            body="Free learners keep the onboarding quiz. Switch to Founding Member or Paid to take a check-in and add a new point to your trend."
+            body="Free and Basic learners keep the onboarding quiz. Switch to Premium to take a check-in and add a new point to your trend."
           />
         ) : !started ? (
           <div className="rounded-3xl bg-lavender p-6">

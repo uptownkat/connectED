@@ -7,13 +7,13 @@ export function isPaidPlan(plan: PlanId): boolean {
 }
 
 export function planLabel(plan: PlanId): string {
-  if (plan === 'founding') return 'Founding Member'
-  if (plan === 'paid') return 'Paid'
+  if (plan === 'founding') return 'Basic'
+  if (plan === 'paid') return 'Premium'
   return 'Free'
 }
 
 export function canAccessMatching(plan: PlanId): boolean {
-  return isPaidPlan(plan)
+  return plan === 'paid'
 }
 
 export function canAccessFullLibrary(plan: PlanId): boolean {
@@ -21,7 +21,7 @@ export function canAccessFullLibrary(plan: PlanId): boolean {
 }
 
 export function canTakeProgressQuiz(plan: PlanId): boolean {
-  return isPaidPlan(plan)
+  return plan === 'paid'
 }
 
 export function canUseFullTalkingPoints(plan: PlanId): boolean {

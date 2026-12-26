@@ -31,9 +31,11 @@ describe('app routes', () => {
     expect(screen.getByRole('heading', { name: /quick assessment & profile/i })).toBeInTheDocument()
     expect(screen.getByText(/a language is not just words/i)).toBeInTheDocument()
     expect(screen.getByText(/copyright © 2026 connect-ed/i)).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Founding Member' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Small-Group Coach' })).toBeInTheDocument()
-    expect(screen.getByText(/\$12–\$19\/month or \$99–\$149\/year/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Basic' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Premium' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'VIP' })).toBeInTheDocument()
+    expect(screen.getByText(/start free and upgrade anytime as your confidence grows/i)).toBeInTheDocument()
+    expect(screen.queryByText(/^forever$/i)).not.toBeInTheDocument()
   })
 
   it('shows today’s rooms on home after demo sign-in', async () => {
@@ -68,13 +70,13 @@ describe('app routes', () => {
     const user = userEvent.setup()
     renderAt('/rooms')
     await user.click(screen.getByRole('button', { name: /1-on-1 smart matching/i }))
-    expect(screen.getByText(/1-on-1 matching is part of founding member and paid/i)).toBeInTheDocument()
+    expect(screen.getByText(/1-on-1 matching is part of premium/i)).toBeInTheDocument()
 
     await user.click(screen.getAllByRole('button', { name: /^sign in$/i })[0])
     await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: /^sign in$/i }))
     await user.click(within(screen.getByRole('banner')).getByRole('link', { name: /^rooms$/i }))
     await user.click(screen.getByRole('button', { name: /1-on-1 smart matching/i }))
-    await user.selectOptions(screen.getAllByLabelText(/demo plan switcher/i)[0], 'founding')
+    await user.selectOptions(screen.getAllByLabelText(/demo plan switcher/i)[0], 'paid')
     expect(screen.getByText(/hana suzuki/i)).toBeInTheDocument()
   })
 
