@@ -11,7 +11,8 @@ export function PricingSection() {
   const paidCadence = billingInterval === 'annual' ? ' /year' : ' /month'
 
   return (
-    <section id="pricing" className="mx-auto max-w-6xl px-4 py-16 font-sans">
+    <section id="pricing" className="bg-[linear-gradient(180deg,#F3EEF9_0%,#ECE6F6_100%)] py-16 font-sans">
+      <div className="mx-auto max-w-6xl px-4">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-magenta">Pricing</p>
@@ -45,10 +46,10 @@ export function PricingSection() {
             <article
               key={tier.id}
               className={`flex flex-col rounded-3xl border p-6 xl:grid xl:row-span-5 xl:grid-rows-subgrid ${
-                tier.highlight ? 'border-magenta bg-lavender shadow-lg' : 'border-lavender-deep bg-warm'
+                tier.highlight ? 'border-magenta bg-white shadow-lg' : 'border-white bg-white shadow-sm'
               }`}
             >
-              <h3 className="font-display text-xl leading-7 tracking-tight text-purple xl:whitespace-nowrap xl:text-[1.35rem]">
+              <h3 className="font-display text-xl leading-7 text-purple xl:whitespace-nowrap xl:text-[1.35rem]">
                 {tier.name}
               </h3>
               <div className="mt-3 flex h-7 items-center xl:mt-0">
@@ -97,6 +98,7 @@ export function PricingSection() {
             </article>
           )
         })}
+      </div>
       </div>
     </section>
   )

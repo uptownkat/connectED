@@ -23,7 +23,7 @@ const STEPS = [
 
 export function HowItWorksSection() {
   return (
-    <section className="bg-[#F3F6FA] py-16">
+    <section className="py-16">
       <div className="mx-auto max-w-6xl px-4">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-magenta">How it works</p>
         <h2 className="mt-2 max-w-2xl font-display text-3xl text-purple sm:text-4xl">
@@ -31,7 +31,7 @@ export function HowItWorksSection() {
         </h2>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {STEPS.map((item) => (
-            <article key={item.step} className="rounded-3xl border border-[#E6EEF6] bg-white p-6 shadow-sm">
+            <article key={item.step} className="rounded-3xl border border-white bg-white p-6 shadow-sm shadow-purple/5">
               <div className="flex items-center gap-3">
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-purple text-white">
                   <item.icon size={20} aria-hidden="true" />
