@@ -11,7 +11,7 @@ export function PricingSection() {
   const paidCadence = billingInterval === 'annual' ? ' /year' : ' /month'
 
   return (
-    <section id="pricing" className="bg-[linear-gradient(180deg,#F3EEF9_0%,#ECE6F6_100%)] py-16 font-sans">
+    <section id="pricing" className="bg-[linear-gradient(180deg,#F3EEF9_0%,#ECE6F6_100%)] py-24 font-sans lg:py-28">
       <div className="mx-auto max-w-6xl px-4">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>

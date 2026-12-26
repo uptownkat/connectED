@@ -2,7 +2,7 @@ import chomskyTravel from '../assets/chomsky-travel.png'
 
 export function ChomskyQuote() {
   return (
-    <section className="bg-white py-16">
+    <section className="bg-white py-24 lg:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 md:grid-cols-[220px_1fr] md:gap-12">
         <img
           src={chomskyTravel}

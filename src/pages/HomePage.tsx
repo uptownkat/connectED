@@ -55,13 +55,13 @@ export function HomePage() {
           </div>
         </section>
       ) : (
-        <section className="relative overflow-hidden">
+        <section className="relative flex min-h-[620px] items-center overflow-hidden lg:min-h-[650px]">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-10 bottom-0 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(65,127,207,0.16)_0%,rgba(230,238,246,0.55)_42%,transparent_72%)] blur-2xl sm:h-[34rem] sm:w-[34rem]"
           />
-          <div className="relative mx-auto grid max-w-6xl gap-8 px-4 pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-10">
-            <div className="pb-10 lg:pb-16">
+          <div className="relative mx-auto grid w-full max-w-6xl gap-8 px-4 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-10 lg:py-12">
+            <div className="lg:py-8">
               <p className="text-sm font-semibold uppercase tracking-[0.22em] text-magenta">www.connect-ED.app</p>
               <h1 className="mt-3 font-display text-4xl leading-tight text-purple sm:text-5xl">
                 comfortably conversational
@@ -89,7 +89,7 @@ export function HomePage() {
                 </button>
               </div>
             </div>
-            <div className="relative flex items-end justify-center self-end lg:justify-end">
+            <div className="relative flex items-center justify-center lg:justify-end">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute bottom-8 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(245,248,252,0.98)_0%,rgba(230,238,246,0.7)_46%,transparent_72%)] blur-xl lg:h-72 lg:w-72"
@@ -97,7 +97,7 @@ export function HomePage() {
               <img
                 src={heroCutout}
                 alt="A learner smiling while practicing English on a tablet"
-                className="relative z-10 h-auto w-full max-w-[22rem] object-contain object-bottom sm:max-w-[26rem] lg:max-w-[28rem]"
+                className="relative z-10 h-auto w-full max-w-[22rem] object-contain sm:max-w-[26rem] lg:max-h-[520px] lg:w-auto lg:max-w-[28rem]"
               />
             </div>
           </div>
@@ -109,7 +109,7 @@ export function HomePage() {
       <SocialActivitySection />
       <HowItWorksSection />
 
-      <section className="bg-[#FAF1F6] py-16">
+      <section className="bg-[#FAF1F6] py-24 lg:py-28">
         <div className="mx-auto max-w-6xl px-4">
           <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
             <div>
@@ -143,7 +143,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="bg-white py-16">
+      <section className="bg-white py-24 lg:py-28">
         <div className="mx-auto max-w-6xl px-4">
         <div className="flex items-center gap-2 text-magenta">
           <Sparkles size={18} />

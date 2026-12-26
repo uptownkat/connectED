@@ -22,7 +22,7 @@ const PORTRAITS = [
 
 export function SocialActivitySection() {
   return (
-    <section className="bg-[#45397c] py-24 lg:py-28">
+    <section className="bg-[#45397c] py-28 lg:py-36">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div className="order-2 grid w-full max-w-[340px] grid-cols-3 gap-2.5 sm:max-w-[360px] sm:gap-3 lg:order-1">
           {PORTRAITS.map((portrait) => (
