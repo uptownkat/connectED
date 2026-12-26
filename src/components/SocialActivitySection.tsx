@@ -36,9 +36,6 @@ export function SocialActivitySection() {
         </div>
         <div className="order-1 lg:order-2">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#E2D6F8]">Human connection</p>
-          <p className="mt-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#E2D6F8]/90">
-            Why connect-ED, not an AI app?
-          </p>
           <h2 className="mt-3 max-w-xl font-display text-3xl leading-tight text-white sm:text-4xl">
             Because speaking is a social (not solo) activity
           </h2>

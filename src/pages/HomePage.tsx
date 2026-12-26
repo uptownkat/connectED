@@ -62,8 +62,7 @@ export function HomePage() {
           />
           <div className="relative mx-auto grid w-full max-w-6xl gap-8 px-4 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-10 lg:py-12">
             <div className="lg:py-8">
-              <p className="text-sm font-semibold uppercase tracking-[0.22em] text-magenta">www.connect-ED.app</p>
-              <h1 className="mt-3 font-display text-4xl leading-tight text-purple sm:text-5xl">
+              <h1 className="font-display text-4xl leading-tight text-purple sm:text-5xl">
                 comfortably conversational
               </h1>
               <p className="mt-4 max-w-xl text-lg text-ink/80">
