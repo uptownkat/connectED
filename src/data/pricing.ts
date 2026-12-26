@@ -26,7 +26,7 @@ export const PRICING_TIERS: PricingTier[] = [
       'Unlimited drop-in rooms',
       '1-on-1 smart matching and full library',
     ],
-    cta: 'Become a founding member',
+    cta: 'Join as founder',
   },
   {
     id: 'paid',
