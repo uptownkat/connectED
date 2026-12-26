@@ -117,13 +117,15 @@ describe('app routes', () => {
   it('renders the public FAQ, guidelines, contact, privacy, and terms pages', async () => {
     const user = userEvent.setup()
     const { unmount } = renderAt('/faq')
-    expect(screen.getByRole('heading', { name: /questions, answered simply/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /^f\.a\.q\.$/i })).toBeInTheDocument()
+    expect(screen.getByText(/answers to common questions about practice rooms, partner matching, plans, and privacy/i)).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /question-mark cloud/i })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /do i need to be fluent to join/i })).toHaveAttribute('aria-expanded', 'true')
     await user.click(screen.getByRole('tab', { name: /plans & billing/i }))
     expect(screen.getByRole('button', { name: /what plans are available/i })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /do i need to be fluent to join/i })).not.toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: /what plans are available/i }))
-    expect(screen.getByText(/free is \$0 and includes 1 drop-in room per month/i)).toBeInTheDocument()
+    expect(screen.getByText(/free costs \$0 and includes 1 drop-in room per month/i)).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /still have a question/i })).toBeInTheDocument()
     unmount()
 
@@ -131,6 +133,7 @@ describe('app routes', () => {
     expect(screen.getByRole('heading', { name: /a welcoming space to practice out loud/i })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /encourage every voice/i })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /need to report an issue/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /ready to join a practice room/i })).toBeInTheDocument()
     guidelines.unmount()
 
     const contact = renderAt('/contact')

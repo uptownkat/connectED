@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { MarketingCta } from '../components/MarketingCta'
+import { ArrowRight } from 'lucide-react'
 
 const RULES = [
   {
@@ -148,13 +148,28 @@ export function GuidelinesPage() {
         </div>
       </section>
 
-      <MarketingCta
-        title="Ready to jump into a real conversation?"
-        subtitle="Start free with the 2-minute proficiency quiz—no credit card required."
-        primary={{ to: '/onboarding', label: 'Take the proficiency quiz' }}
-        secondary={{ to: '/#pricing', label: 'View pricing' }}
-        trust="Free tier included · Cancel anytime · Live peer rooms every day"
-      />
+      <section className="bg-[#EAE6FA] py-24 lg:py-28">
+        <div className="mx-auto max-w-3xl px-4 text-center">
+          <h2 className="font-display text-3xl text-purple sm:text-4xl">Ready to join a practice room?</h2>
+          <p className="mt-4 text-lg text-ink/80">
+            Start free with the 2-minute English quiz. No credit card is required.
+          </p>
+          <div className="mt-8 inline-flex flex-wrap items-center justify-center gap-3 rounded-full bg-white p-2 shadow-md">
+            <Link
+              to="/onboarding"
+              className="inline-flex items-center gap-2 rounded-full bg-purple px-5 py-3 text-sm font-semibold text-white hover:bg-magenta"
+            >
+              Take the English quiz <ArrowRight size={16} />
+            </Link>
+            <Link
+              to="/#pricing"
+              className="inline-flex items-center rounded-full px-5 py-3 text-sm font-semibold text-purple hover:bg-[#F5F8FC]"
+            >
+              View pricing
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }
