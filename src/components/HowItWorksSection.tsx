@@ -23,7 +23,7 @@ const STEPS = [
 
 export function HowItWorksSection() {
   return (
-    <section className="py-16">
+    <section className="bg-[linear-gradient(180deg,#F4F8FB_0%,#F7FAFC_62%,#FAF1F6_100%)] py-16">
       <div className="mx-auto max-w-6xl px-4">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-magenta">How it works</p>
         <h2 className="mt-2 max-w-2xl font-display text-3xl text-purple sm:text-4xl">

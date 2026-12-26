@@ -22,7 +22,7 @@ export function HomePage() {
 
   return (
     <div>
-      <div className="bg-[linear-gradient(180deg,#E6EEF6_0%,#EEF3F8_34%,#F4F8FB_68%,#F8FBFD_100%)]">
+      <div className="bg-[linear-gradient(180deg,#E6EEF6_0%,#EEF3F8_55%,#F5F8FC_100%)]">
       {signedIn ? (
         <section>
           <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
@@ -104,9 +104,10 @@ export function HomePage() {
         </section>
       )}
 
+      </div>
+
       <SocialActivitySection />
       <HowItWorksSection />
-      </div>
 
       <section className="bg-[#FAF1F6] py-16">
         <div className="mx-auto max-w-6xl px-4">

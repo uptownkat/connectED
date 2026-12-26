@@ -22,30 +22,30 @@ const PORTRAITS = [
 
 export function SocialActivitySection() {
   return (
-    <section className="py-16">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
-        <div className="order-2 lg:order-1 grid grid-cols-3 gap-3 sm:gap-4">
+    <section className="bg-[#45397c] py-24 lg:py-28">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div className="order-2 grid w-full max-w-[340px] grid-cols-3 gap-2.5 sm:max-w-[360px] sm:gap-3 lg:order-1">
           {PORTRAITS.map((portrait) => (
             <img
               key={portrait.src}
               src={portrait.src}
               alt={portrait.alt}
-              className="aspect-square w-full rounded-2xl object-cover shadow-md shadow-purple/10"
+              className="aspect-square w-full rounded-2xl object-cover shadow-lg shadow-black/25"
             />
           ))}
         </div>
         <div className="order-1 lg:order-2">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-magenta">Human connection</p>
-          <p className="mt-3 text-sm font-semibold uppercase tracking-[0.2em] text-violet">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#E2D6F8]">Human connection</p>
+          <p className="mt-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#E2D6F8]/90">
             Why connect-ED, not an AI app?
           </p>
-          <h2 className="mt-3 max-w-xl font-display text-3xl leading-tight text-purple sm:text-4xl">
+          <h2 className="mt-3 max-w-xl font-display text-3xl leading-tight text-white sm:text-4xl">
             Because speaking is a social (not solo) activity
           </h2>
-          <p className="mt-5 max-w-xl text-lg text-ink/80">
+          <p className="mt-5 max-w-xl text-lg text-white/90">
             Learners build a personal network and always have interested practice partners.
           </p>
-          <p className="mt-4 max-w-xl text-ink/75">
+          <p className="mt-4 max-w-xl text-white/90">
             Every exercise focuses on speaking English as a social language—improving fluency means
             understanding the real context of the words and phrases you use.
           </p>
