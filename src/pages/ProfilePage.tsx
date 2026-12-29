@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PlanSwitcher } from '../components/PlanSwitcher'
-import { AGE_RANGES, COUNTRY_OPTIONS, INTEREST_OPTIONS, TIME_ZONE_OPTIONS } from '../data/interests'
+import { AGE_RANGES, COUNTRY_OPTIONS, INTEREST_OPTIONS } from '../data/interests'
 import { useApp } from '../context/app-context'
+import { detectBrowserTimeZone, formatTimeZoneLabel, timeZoneChoices } from '../lib/timezone'
 import { planLabel } from '../services/plan'
 import type { AgeRange, LearnerProfile, ProficiencyLevel } from '../types'
 
@@ -16,8 +17,8 @@ export function ProfilePage() {
       proficiency: 'High Beginner',
       interests: ['Daily life'],
       ageRange: '25-34',
-      country: 'Brazil',
-      timeZone: 'America/Sao_Paulo',
+      country: '',
+      timeZone: detectBrowserTimeZone(),
       quizResult: null,
       onboardingComplete: false,
       updatedAt: '2026-12-24T00:00:00.000Z',
@@ -75,6 +76,7 @@ export function ProfilePage() {
             className="mt-1 w-full rounded-2xl border border-lavender-deep bg-cream px-3 py-2"
             value={draft.displayName}
             onChange={(event) => setDraft({ ...draft, displayName: event.target.value })}
+            placeholder="Enter your name"
           />
         </label>
         <label className="mt-4 block text-sm font-medium">
@@ -126,6 +128,7 @@ export function ProfilePage() {
               value={draft.country}
               onChange={(event) => setDraft({ ...draft, country: event.target.value })}
             >
+              <option value="">Select a country</option>
               {COUNTRY_OPTIONS.map((item) => (
                 <option key={item}>{item}</option>
               ))}
@@ -138,8 +141,10 @@ export function ProfilePage() {
               value={draft.timeZone}
               onChange={(event) => setDraft({ ...draft, timeZone: event.target.value })}
             >
-              {TIME_ZONE_OPTIONS.map((item) => (
-                <option key={item}>{item}</option>
+              {timeZoneChoices(draft.timeZone).map((item) => (
+                <option key={item} value={item}>
+                  {formatTimeZoneLabel(item)}
+                </option>
               ))}
             </select>
           </label>

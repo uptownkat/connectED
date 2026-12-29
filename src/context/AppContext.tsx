@@ -6,6 +6,7 @@ import {
   type ReactNode,
 } from 'react'
 import { weekKey } from '../data/rooms'
+import { detectBrowserTimeZone } from '../lib/timezone'
 import { loadState, saveState } from '../services/storage'
 import { canRsvpToRoom, toggleWeeklyRsvp } from '../services/rooms'
 import type {
@@ -45,7 +46,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const signIn = useCallback((displayName?: string) => {
     setState((current) => {
-      const name = displayName?.trim() || current.profile?.displayName || 'Demo learner'
+      const name = displayName?.trim() || current.profile?.displayName || 'Learner'
       const profile: LearnerProfile = current.profile
         ? { ...current.profile, displayName: name, updatedAt: new Date().toISOString() }
         : {
@@ -53,8 +54,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
             proficiency: 'High Beginner',
             interests: ['Daily life'],
             ageRange: '25-34',
-            country: 'Brazil',
-            timeZone: 'America/Sao_Paulo',
+            country: '',
+            timeZone: detectBrowserTimeZone(),
             quizResult: null,
             onboardingComplete: false,
             updatedAt: new Date().toISOString(),
