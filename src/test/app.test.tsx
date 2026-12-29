@@ -1,9 +1,11 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { AppRoutes } from '../App'
 import { AppProvider } from '../context/AppContext'
+import { ONBOARDING_QUESTIONS } from '../data/quiz'
 import { getRoomsForDate } from '../data/rooms'
+import { detectBrowserTimeZone, formatTimeZoneLabel } from '../lib/timezone'
 
 function renderAt(path: string) {
   return render(
@@ -19,6 +21,14 @@ async function signInDemo(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getAllByRole('button', { name: /^sign in$/i })[0])
   const dialog = screen.getByRole('dialog')
   await user.click(within(dialog).getByRole('button', { name: /^sign in$/i }))
+}
+
+async function completeOnboardingQuiz(user: ReturnType<typeof userEvent.setup>) {
+  for (const [index, question] of ONBOARDING_QUESTIONS.entries()) {
+    await user.click(screen.getByRole('button', { name: question.options[1].label }))
+    const last = index === ONBOARDING_QUESTIONS.length - 1
+    await user.click(screen.getByRole('button', { name: last ? /see my score/i : /^next$/i }))
+  }
 }
 
 describe('app routes', () => {
@@ -197,8 +207,75 @@ describe('app routes', () => {
   it('lets a learner answer the first quiz question', async () => {
     const user = userEvent.setup()
     renderAt('/onboarding')
+    expect(screen.getByText(/conversation comfort/i)).toBeInTheDocument()
+    expect(screen.queryByText(/· comfort$/i)).not.toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: /i can start if i have a simple question ready/i }))
     expect(screen.getByRole('button', { name: /next/i })).toBeEnabled()
+  })
+
+  it('opens a full-page sign-in dialog from the navbar and closes it with Escape, the close button, and the backdrop', async () => {
+    const user = userEvent.setup()
+    renderAt('/')
+    const signInButton = screen.getAllByRole('button', { name: /^sign in$/i })[0]
+    await user.click(signInButton)
+    const dialog = screen.getByRole('dialog')
+    expect(dialog.closest('header')).toBeNull()
+    expect(document.body.contains(dialog)).toBe(true)
+    expect(screen.getByRole('heading', { name: /welcome back/i })).toBeInTheDocument()
+    expect(screen.queryByText(/demo sign-in/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/no password is required/i)).not.toBeInTheDocument()
+    expect(within(dialog).getByPlaceholderText(/enter your display name/i)).toBeInTheDocument()
+
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(signInButton).toHaveFocus()
+
+    await user.click(signInButton)
+    await user.click(screen.getByRole('button', { name: /^close$/i }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+
+    await user.click(signInButton)
+    const overlay = screen.getByRole('dialog').parentElement
+    expect(overlay).toBeTruthy()
+    fireEvent.mouseDown(overlay!)
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('shows onboarding profile defaults without a preselected country', async () => {
+    const user = userEvent.setup()
+    renderAt('/onboarding')
+    await completeOnboardingQuiz(user)
+    expect(screen.getByText(/conversation comfort/i)).toBeInTheDocument()
+    expect(screen.getByText(/idioms and figurative language/i)).toBeInTheDocument()
+    expect(screen.getByText(/everyday english/i)).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /continue to profile/i }))
+    expect(screen.getByPlaceholderText(/enter your name/i)).toBeInTheDocument()
+    expect(screen.getByLabelText(/^country$/i)).toHaveValue('')
+    expect(screen.getByLabelText(/^country$/i)).toHaveDisplayValue(/select a country/i)
+    const timeZone = screen.getByLabelText(/time zone/i) as HTMLSelectElement
+    expect(timeZone.value).toBe(detectBrowserTimeZone())
+    expect(timeZone.selectedOptions[0]?.textContent).toBe(formatTimeZoneLabel(detectBrowserTimeZone()))
+    expect(timeZone.selectedOptions[0]?.textContent).not.toBe(timeZone.value)
+  })
+
+  it('signs the learner in and opens rooms when they skip the profile step', async () => {
+    const user = userEvent.setup()
+    renderAt('/onboarding')
+    await completeOnboardingQuiz(user)
+    await user.click(screen.getByRole('button', { name: /continue to profile/i }))
+    await user.click(screen.getByRole('button', { name: /skip to rooms/i }))
+    expect(screen.getByRole('heading', { name: /drop-in rooms and smart matching/i })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /sign in to continue your practice/i })).not.toBeInTheDocument()
+  })
+
+  it('signs the learner in and opens home after saving the onboarding profile', async () => {
+    const user = userEvent.setup()
+    renderAt('/onboarding')
+    await completeOnboardingQuiz(user)
+    await user.click(screen.getByRole('button', { name: /continue to profile/i }))
+    await user.type(screen.getByPlaceholderText(/enter your name/i), 'Amina')
+    await user.click(screen.getByRole('button', { name: /save profile/i }))
+    expect(screen.getByRole('heading', { name: /amina, today’s rooms are ready/i })).toBeInTheDocument()
   })
 
   it('gates matching on the free plan and unlocks it after switching plans', async () => {

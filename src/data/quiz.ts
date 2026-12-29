@@ -1,9 +1,9 @@
 import type { QuizQuestion } from '../types'
 
 export const CATEGORY_LABELS = {
-  comfort: 'Conversational comfort',
-  idioms: 'Idioms & figurative language',
-  everyday: 'Everyday English usage',
+  comfort: 'Conversation comfort',
+  idioms: 'Idioms and figurative language',
+  everyday: 'Everyday English',
 } as const
 
 export const ONBOARDING_QUESTIONS: QuizQuestion[] = [
